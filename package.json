@@ -22,7 +22,7 @@
     "rail-tech-ui": "github:mbta/rail-tech-ui#51ea01bb8977a5f71c06812655de07b4a82448be",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-router": "7.18.5",
+    "react-router": "7.18.7",
     "tailwindcss": "3.4.19",
     "zod": "4.6.7"
   },
