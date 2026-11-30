@@ -463,6 +463,17 @@ export const LadderRungs: Record<RouteId, LadderConfig[]> = {
           ["Forest Hills-02", 0],
         ]),
       },
+      {
+        id: "arrow-bottom",
+        location: {
+          latitude: 42.300191,
+          longitude: -71.11456,
+        },
+        spacingRatio: 2.0,
+        arrowLeft: "down",
+        showDots: false,
+        showName: false,
+      },
     ],
   ],
   Blue: [
