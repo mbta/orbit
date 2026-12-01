@@ -53,7 +53,9 @@ const branchColorPlugin = plugin(
       return `${r} ${g} ${b}`;
     };
     const colorValues: Record<string, string> = {};
-    const themeColors = flattenColorPalette(theme("colors"));
+    const themeColors = flattenColorPalette(
+      theme("colors") as Record<string, string | Record<string, string>>,
+    );
     for (const colorKey of Object.keys(themeColors)) {
       const originalColor = themeColors[colorKey];
       const rewrittenColor = rewriteColor(originalColor);
@@ -156,7 +158,10 @@ export default {
     //
     plugin(function ({ matchComponents, theme }) {
       type Value = { name: string; fullPath: string };
-      const iconsDir = path.join(__dirname, "deps/heroicons/optimized");
+      const iconsDir = path.join(
+        import.meta.dirname,
+        "deps/heroicons/optimized",
+      );
       const values: Record<string, Value> = {};
       const icons = [
         ["", "/24/outline"],
