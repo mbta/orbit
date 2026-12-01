@@ -46,7 +46,7 @@ defmodule Orbit.MixProject do
       {:bandit, "== 1.15.0"},
       {
         :broadway_kinesis,
-        github: "mbta/broadway_kinesis", ref: "e35a5490254698328f3c99aa428e0d05c4ed66d9"
+        github: "mbta/broadway_kinesis", ref: "344a12796ce7f7b7f038364b0bbcfc4e9a840c92"
       },
       {:castore, "1.0.22"},
       # used by ex_aws to parse AWS CLI settings/credentials
@@ -60,11 +60,11 @@ defmodule Orbit.MixProject do
       {:dns_cluster, "== 0.3.1"},
       {:ehmon, github: "mbta/ehmon", only: :prod},
       {:ecto_sql, "3.14.0"},
-      {:ex_aws, "2.7.0"},
+      {:ex_aws, "== 2.8.2"},
       {:ex_aws_rds, "2.0.2"},
-      {:ex_aws_s3, "2.5.9"},
+      {:ex_aws_s3, "== 2.6.1"},
       {:ex_machina, "2.8.2", only: :test},
-      {:finch, "== 0.24.0"},
+      {:finch, "== 0.25.0"},
       {:floki, "== 0.38.5", only: :test},
       {:guardian, "== 2.5.0"},
       {:guardian_phoenix, "2.0.1"},
@@ -87,15 +87,15 @@ defmodule Orbit.MixProject do
       # meck 1.x fixes it and stays API-compatible for mock's usage; override the pin.
       {:meck, "1.2.0", only: :test, override: true},
       {:oban, "== 2.24.2"},
-      {:phoenix, "== 1.8.16"},
+      {:phoenix, "== 1.8.17"},
       {:phoenix_ecto, "4.7.0"},
       {:phoenix_html, "== 4.4.0"},
       {:phoenix_live_dashboard, "== 0.9.1"},
       {:phoenix_live_reload, "1.7.0", only: :dev},
-      {:phoenix_live_view, "== 1.2.13"},
-      {:postgrex, "0.22.4"},
+      {:phoenix_live_view, "== 1.2.15"},
+      {:postgrex, "== 0.23.0"},
       {:req, "== 0.7.5"},
-      {:sentry, "== 14.0.1"},
+      {:sentry, "== 14.1.0"},
       {:ssl_verify_fun, "== 1.1.9"},
       {:sobelow, "== 0.19.0", only: [:dev, :test], runtime: false},
       {:telemetry_metrics, "== 1.2.0"},
