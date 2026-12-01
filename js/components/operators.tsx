@@ -39,7 +39,7 @@ export const Operators = (): ReactElement => {
             <p className="font-semibold">Export sign in records</p>
           </div>
           <div className="mt-5 flex justify-between gap-4 items-end mb-3 max-w-lg mx-auto px-2">
-            <label className="flex flex-grow flex-col">
+            <label className="flex grow flex-col">
               <span className="text-sm">Service Date</span>
               <input
                 type="date"
