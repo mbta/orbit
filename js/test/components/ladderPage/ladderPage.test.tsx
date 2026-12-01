@@ -695,12 +695,7 @@ describe("LadderPage branch centering", () => {
     const scrollTo = watchBranchScroll(view, 2);
     await user.click(view.getByRole("button", { name: /2001/ }));
 
-    expect(scrollTo).toHaveBeenCalledWith({
-      inline: "center",
-      block: "nearest",
-      behavior: "auto",
-    });
-    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo).not.toHaveBeenCalled();
     expect(container.scrollTop).toBe(400);
     expect(pageScroller.scrollTop).toBe(300);
   });

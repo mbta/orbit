@@ -160,11 +160,18 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
     );
     if (!branch) return;
 
-    branch.scrollIntoView({
-      behavior: "auto",
-      inline: "center",
-      block: resetVerticalScrollRef.current ? "start" : "nearest",
-    });
+    if (resetVerticalScrollRef.current) {
+      branch.scrollIntoView({
+        behavior: "auto",
+        inline: "center",
+        block: "start",
+      });
+    } else {
+      // scrollIntoView could also scroll vertically, so only scroll horizontally
+      // eslint-disable-next-line better-mutation/no-mutation
+      container.scrollLeft =
+        branch.offsetLeft - (container.clientWidth - branch.offsetWidth) / 2;
+    }
     if (resetVerticalScrollRef.current) {
       [mainRef.current, scrollContainerRef.current, container].forEach(
         (scroller) => {
