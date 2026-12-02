@@ -21,6 +21,13 @@ Element.prototype.scrollIntoView = function (...args) {
   return origScrollIntoView.apply(this, args);
 };
 
+// Trace Element.prototype.scrp;;
+const origScroll = Element.prototype.scroll;
+Element.prototype.scroll = function (...args) {
+  console.trace("scroll called on:", this, args);
+  return origScroll.apply(this, args);
+};
+
 // Trace focus() calls (often causes unexpected page jumps)
 const origFocus = HTMLElement.prototype.focus;
 HTMLElement.prototype.focus = function (...args) {
