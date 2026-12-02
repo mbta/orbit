@@ -184,51 +184,51 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
 
   // Detect touch scroll and lock direction to starting axis by hiding overflow
   // on other axis
-  useEffect(() => {
-    const el = laddersRef.current;
-    if (!el) return;
-    let start: { x: number; y: number } | null = null;
+  // useEffect(() => {
+  //   const el = laddersRef.current;
+  //   if (!el) return;
+  //   let start: { x: number; y: number } | null = null;
 
-    /* eslint-disable better-mutation/no-mutation */
-    const unlock = () => {
-      console.log("--- unlock");
-      el.style.overflowX = "";
-      el.style.overflowY = "";
-    };
-    const onTouchStart = ({ touches }: TouchEvent) => {
-      // console.log("ON TOUCH START");
-      unlock();
-      start = { x: touches[0].clientX, y: touches[0].clientY };
-    };
-    const onTouchMove = ({ touches }: TouchEvent) => {
-      if (!start) return;
-      const dx = Math.abs(touches[0].clientX - start.x);
-      const dy = Math.abs(touches[0].clientY - start.y);
-      if (dx + dy <= 5) {
-        console.log("--- no overflow change");
-        return;
-      }
-      if (dx > dy) {
-        el.style.overflowY = "hidden";
-        console.log("--- hide overflow Y");
-      } else {
-        el.style.overflowX = "hidden";
-        console.log("--- hide overflow X");
-      }
-      start = null;
-    };
-    /* eslint-enable better-mutation/no-mutation */
+  //   /* eslint-disable better-mutation/no-mutation */
+  //   const unlock = () => {
+  //     console.log("--- unlock");
+  //     el.style.overflowX = "";
+  //     el.style.overflowY = "";
+  //   };
+  //   const onTouchStart = ({ touches }: TouchEvent) => {
+  //     // console.log("ON TOUCH START");
+  //     unlock();
+  //     start = { x: touches[0].clientX, y: touches[0].clientY };
+  //   };
+  //   const onTouchMove = ({ touches }: TouchEvent) => {
+  //     if (!start) return;
+  //     const dx = Math.abs(touches[0].clientX - start.x);
+  //     const dy = Math.abs(touches[0].clientY - start.y);
+  //     if (dx + dy <= 5) {
+  //       console.log("--- no overflow change");
+  //       return;
+  //     }
+  //     if (dx > dy) {
+  //       el.style.overflowY = "hidden";
+  //       console.log("--- hide overflow Y");
+  //     } else {
+  //       el.style.overflowX = "hidden";
+  //       console.log("--- hide overflow X");
+  //     }
+  //     start = null;
+  //   };
+  //   /* eslint-enable better-mutation/no-mutation */
 
-    // Touches anywhere (e.g. the branch picker) end the previous lock
-    document.addEventListener("touchstart", onTouchStart, { passive: true });
-    document.addEventListener("touchmove", onTouchMove, { passive: true });
-    el.addEventListener("scrollend", unlock);
-    return () => {
-      document.removeEventListener("touchstart", onTouchStart);
-      document.removeEventListener("touchmove", onTouchMove);
-      el.removeEventListener("scrollend", unlock);
-    };
-  }, []);
+  //   // Touches anywhere (e.g. the branch picker) end the previous lock
+  //   document.addEventListener("touchstart", onTouchStart, { passive: true });
+  //   document.addEventListener("touchmove", onTouchMove, { passive: true });
+  //   el.addEventListener("scrollend", unlock);
+  //   return () => {
+  //     document.removeEventListener("touchstart", onTouchStart);
+  //     document.removeEventListener("touchmove", onTouchMove);
+  //     el.removeEventListener("scrollend", unlock);
+  //   };
+  // }, []);
 
   useEffect(() => {
     const container = laddersRef.current;
