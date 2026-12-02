@@ -53,7 +53,9 @@ const branchColorPlugin = plugin(
       return `${r} ${g} ${b}`;
     };
     const colorValues: Record<string, string> = {};
-    const themeColors = flattenColorPalette(theme("colors"));
+    const themeColors = flattenColorPalette(
+      theme("colors") as Record<string, string | Record<string, string>>,
+    );
     for (const colorKey of Object.keys(themeColors)) {
       const originalColor = themeColors[colorKey];
       const rewrittenColor = rewriteColor(originalColor);
@@ -155,40 +157,43 @@ export default {
     // See your `CoreComponents.icon/1` for more information.
     //
     plugin(function ({ matchComponents, theme }) {
-      type Value = { name: string; fullPath: string };
-      const iconsDir = path.join(__dirname, "deps/heroicons/optimized");
-      const values: Record<string, Value> = {};
+      const iconsDir = path.join(
+        import.meta.dirname,
+        "deps/heroicons/optimized",
+      );
+      const values: Record<string, string> = {};
+      const spacingByPath = new Map<string, string>();
       const icons = [
-        ["", "/24/outline"],
-        ["-solid", "/24/solid"],
-        ["-mini", "/20/solid"],
-        ["-micro", "/16/solid"],
+        { suffix: "", directory: "24/outline", spacing: "6" },
+        { suffix: "-solid", directory: "24/solid", spacing: "6" },
+        { suffix: "-mini", directory: "20/solid", spacing: "5" },
+        { suffix: "-micro", directory: "16/solid", spacing: "4" },
       ];
-      icons.forEach(([suffix, dir]) => {
-        fs.readdirSync(path.join(iconsDir, dir)).forEach((file) => {
+      icons.forEach(({ suffix, directory, spacing }) => {
+        const iconDirectory = path.join(iconsDir, directory);
+        fs.readdirSync(iconDirectory).forEach((file) => {
+          const fullPath = path.join(iconDirectory, file);
           const name = path.basename(file, ".svg") + suffix;
           // eslint-disable-next-line better-mutation/no-mutation -- ignoring cuz this came from default phoenix code
-          values[name] = { name, fullPath: path.join(iconsDir, dir, file) };
+          values[name] = fullPath;
+          spacingByPath.set(fullPath, spacing);
         });
       });
-      matchComponents<Value>(
+      matchComponents(
         {
-          // @ts-expect-error function might be passed a string, ignoring cuz this came from default phoenix untyped code
-          hero: ({ name, fullPath }: Value) => {
-            const content = fs
-              .readFileSync(fullPath)
-              .toString()
-              .replace(/\r?\n|\r/g, "");
-            let size = theme("spacing.6");
-            if (name.endsWith("-mini")) {
-              size = theme("spacing.5");
-            } else if (name.endsWith("-micro")) {
-              size = theme("spacing.4");
+          hero: (fullPath: string) => {
+            const spacing = spacingByPath.get(fullPath);
+            if (spacing === undefined) {
+              throw new Error(`Unknown Heroicon path: ${fullPath}`);
             }
+            const content = fs
+              .readFileSync(fullPath, "utf8")
+              .replace(/\r?\n|\r/g, "");
+            const size = theme(`spacing.${spacing}`) as string;
+            const mask = `url('data:image/svg+xml;utf8,${content}')`;
             return {
-              [`--hero-${name}`]: `url('data:image/svg+xml;utf8,${content}')`,
-              "-webkit-mask": `var(--hero-${name})`,
-              mask: `var(--hero-${name})`,
+              "-webkit-mask": mask,
+              mask,
               "mask-repeat": "no-repeat",
               "background-color": "currentColor",
               "vertical-align": "middle",
