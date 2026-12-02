@@ -693,9 +693,12 @@ describe("LadderPage branch centering", () => {
     const pageScroller = view.getByRole("main");
     pageScroller.scrollTop = 300;
     const scrollTo = watchBranchScroll(view, 2);
+    jest.mocked(HTMLElement.prototype.scrollIntoView).mockClear();
     await user.click(view.getByRole("button", { name: /2001/ }));
 
     expect(scrollTo).not.toHaveBeenCalled();
+    // The pill itself should not scroll vertically
+    expect(HTMLElement.prototype.scrollIntoView).not.toHaveBeenCalled();
     expect(container.scrollTop).toBe(400);
     expect(pageScroller.scrollTop).toBe(300);
   });

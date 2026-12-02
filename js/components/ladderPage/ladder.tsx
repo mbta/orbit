@@ -322,8 +322,11 @@ export const Ladders = ({
                 labelMode="lead"
                 trainLocs={branchVehicles.map(vehicleToTrainLoc)}
                 stationSelection={null}
-                // TODO: split scrolling to a train and highlighting a train in rail-tech-ui
-                scrollToConsist={selected}
+                // rail-tech-ui also scrolls the pill vertically, so only do that
+                // for searches, not when clicking a pill
+                scrollToConsist={
+                  sideBarSelection?.searchedCar !== undefined ? selected : null
+                }
                 onVehicleSelection={(selection) => {
                   onVehicleSelection(selection, branch);
                 }}
