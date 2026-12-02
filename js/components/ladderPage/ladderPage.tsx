@@ -78,6 +78,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
   // Close sidebar on branch picker click
   const onBranchPickerSelection = useCallback(
     (selection: BranchPickerSelection) => {
+      console.log("EVENT: ON BRANCH PICKER SELECTION");
       close();
       // eslint-disable-next-line better-mutation/no-mutation
       resetVerticalScrollRef.current = true;
@@ -136,6 +137,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
     container.scrollLeft = (container.scrollWidth - container.clientWidth) / 2;
     centeredSelectionRef.current = DEFAULT_BRANCH;
     /* eslint-enable better-mutation/no-mutation */
+    console.log("EVENT: ON BRANCH PICKER APPEAR");
     setBranchPickerSelection(DEFAULT_BRANCH);
   }, [isOverflowing]);
 
@@ -160,6 +162,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
     );
     if (!branch) return;
 
+    console.log("EVENT: BRANCH SCROLL INTO VIEW");
     branch.scrollIntoView({
       behavior: "auto",
       inline: "center",
@@ -188,10 +191,12 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
 
     /* eslint-disable better-mutation/no-mutation */
     const unlock = () => {
+      console.log("--- unlock");
       el.style.overflowX = "";
       el.style.overflowY = "";
     };
     const onTouchStart = ({ touches }: TouchEvent) => {
+      // console.log("ON TOUCH START");
       unlock();
       start = { x: touches[0].clientX, y: touches[0].clientY };
     };
@@ -199,9 +204,17 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
       if (!start) return;
       const dx = Math.abs(touches[0].clientX - start.x);
       const dy = Math.abs(touches[0].clientY - start.y);
-      if (dx + dy <= 5) return;
-      if (dx > dy) el.style.overflowY = "hidden";
-      else el.style.overflowX = "hidden";
+      if (dx + dy <= 5) {
+        console.log("--- no overflow change");
+        return;
+      }
+      if (dx > dy) {
+        el.style.overflowY = "hidden";
+        console.log("--- hide overflow Y");
+      } else {
+        el.style.overflowX = "hidden";
+        console.log("--- hide overflow X");
+      }
       start = null;
     };
     /* eslint-enable better-mutation/no-mutation */
@@ -229,15 +242,21 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
       // The sidebar's scroll padding shifts rest positions, so the scroll
       // fraction no longer maps to a branch
       if (sideBarOpen) return;
+      console.log("EVENT: UPDATE SELECTION");
       // Snapping only rests at the left edge, middle, or right edge, so the
       // scroll fraction maps directly to a branch, even when the outer
       // branches can't reach the center (e.g. when the ladders barely overflow)
       const maxScrollLeft = container.scrollWidth - container.clientWidth;
+      console.log("  container.scrollWidth:", container.scrollWidth);
+      console.log("  container.clientWidth:", container.clientWidth);
+      console.log("  container.scrollLeft:", container.scrollLeft);
+
       if (maxScrollLeft <= 0 || branchCount === 0) return;
 
       const selection = Math.round(
         (container.scrollLeft / maxScrollLeft) * (branchCount - 1),
       );
+      console.log("selection:", selection);
       // eslint-disable-next-line better-mutation/no-mutation
       centeredSelectionRef.current = selection;
       setBranchPickerSelection(selection);

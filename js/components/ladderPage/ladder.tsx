@@ -251,6 +251,7 @@ export const Ladders = ({
       ),
     );
     if (match) {
+      console.log("EVENT: ON VEHICLE SELECTION");
       setBranchPickerSelection(branch);
 
       const sameVehicle =
