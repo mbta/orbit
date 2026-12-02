@@ -337,7 +337,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
     sideBarSelection === null ? null : findVehicle(sideBarSelection.vehicleId);
 
   return (
-    <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden">
+    <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden [overflow-anchor:none]">
       {sideBarOpen && sideBarVehicle !== null ?
         <div
           className="absolute inset-0 z-modal-backdrop light:bg-black/[.48] dark:bg-black/60 md:hidden"
