@@ -232,6 +232,23 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
 
   useEffect(() => {
     const container = laddersRef.current;
+    const onChanging = (event: any) => {
+      console.trace("scrollsnapchanging", event);
+    };
+    const onChanged = (event: any) => {
+      console.trace("scrollsnapchanged", event);
+    };
+
+    container?.addEventListener("scrollsnapchanging", onChanging);
+    container?.addEventListener("scrollsnapchange", onChanged);
+    return () => {
+      container?.removeEventListener("scrollsnapchanging", onChanging);
+      container?.removeEventListener("scrollsnapchange", onChanged);
+    };
+  }, []);
+
+  useEffect(() => {
+    const container = laddersRef.current;
     if (!container) return;
 
     let timeout: ReturnType<typeof setTimeout>;
