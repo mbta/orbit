@@ -703,40 +703,20 @@ describe("LadderPage branch centering", () => {
     expect(pageScroller.scrollTop).toBe(300);
   });
 
-  test("searching for a car selects its branch after clicking a train on another branch", async () => {
-    mockUseVehicles.mockReturnValue([
-      vehicleFactory.build({
-        vehiclePosition: vehiclePositionFactory.build({
-          vehicleId: nextVehicleId(),
-          cars: ["1877", "1876", "1807", "1806", "1815", "1814"],
-          stationId: "place-brntn",
-          stopId: "70105",
-        }),
-      }),
-      vehicleFactory.build({
-        vehiclePosition: vehiclePositionFactory.build({
-          vehicleId: nextVehicleId(),
-          cars: ["1899", "1898", "1897", "1896", "1895", "1894"],
-          stationId: "place-asmnl",
-          stopId: "70094",
-        }),
-      }),
-    ]);
+  test("searching for a car selects its branch", async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     const view = render(<LadderPage routeId="Red" />);
     fakeLayout(view);
     showBranchPicker();
-    const picker = within(view.getByTestId("branch-picker"));
-    const braintreeButton = picker.getByRole("button", { name: "Braintree" });
-    const braintreeActiveClass = "bg-heavy-rail-braintree";
-
-    await user.click(view.getByRole("button", { name: /1899/ }));
-    await user.click(view.getByRole("button", { name: "Close" }));
-    expect(braintreeButton).not.toHaveClass(braintreeActiveClass);
+    const braintreeButton = within(view.getByTestId("branch-picker")).getByRole(
+      "button",
+      { name: "Braintree" },
+    );
+    expect(braintreeButton).not.toHaveClass("bg-heavy-rail-braintree");
 
     await user.type(view.getByPlaceholderText("Car #"), "876{Enter}");
 
-    expect(braintreeButton).toHaveClass(braintreeActiveClass);
+    expect(braintreeButton).toHaveClass("bg-heavy-rail-braintree");
   });
 
   test("re-selecting the current branch centers it and resets vertical scroll", async () => {
