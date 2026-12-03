@@ -263,7 +263,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
     sideBarSelection === null ? null : findVehicle(sideBarSelection.vehicleId);
 
   return (
-    <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden">
+    <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden [overflow-anchor:none]">
       {sideBarOpen && sideBarVehicle !== null ?
         <div
           className="absolute inset-0 z-modal-backdrop light:bg-black/[.48] dark:bg-black/60 md:hidden"
@@ -287,7 +287,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
           ref={scrollContainerRef}
           data-testid="scroll-container"
           className={className([
-            "relative flex transition-all duration-300 ease-in-out overflow-x-auto snap-x snap-mandatory w-full",
+            "relative flex transition-all duration-300 ease-in-out overflow-x-auto w-full",
           ])}
           // Close sidebar when clicking anywhere in the background
           onClick={close}
