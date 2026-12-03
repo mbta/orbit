@@ -186,44 +186,6 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
     }
   }, [branchPickerSelection, branchPickerClick, sideBarOpen]);
 
-  // Detect touch scroll and lock direction to starting axis by hiding overflow
-  // on other axis
-  useEffect(() => {
-    const el = laddersRef.current;
-    if (!el) return;
-    let start: { x: number; y: number } | null = null;
-
-    /* eslint-disable better-mutation/no-mutation */
-    const unlock = () => {
-      el.style.overflowX = "";
-      el.style.overflowY = "";
-    };
-    const onTouchStart = ({ touches }: TouchEvent) => {
-      unlock();
-      start = { x: touches[0].clientX, y: touches[0].clientY };
-    };
-    const onTouchMove = ({ touches }: TouchEvent) => {
-      if (!start) return;
-      const dx = Math.abs(touches[0].clientX - start.x);
-      const dy = Math.abs(touches[0].clientY - start.y);
-      if (dx + dy <= 5) return;
-      if (dx > dy) el.style.overflowY = "hidden";
-      else el.style.overflowX = "hidden";
-      start = null;
-    };
-    /* eslint-enable better-mutation/no-mutation */
-
-    // Touches anywhere (e.g. the branch picker) end the previous lock
-    document.addEventListener("touchstart", onTouchStart, { passive: true });
-    document.addEventListener("touchmove", onTouchMove, { passive: true });
-    el.addEventListener("scrollend", unlock);
-    return () => {
-      document.removeEventListener("touchstart", onTouchStart);
-      document.removeEventListener("touchmove", onTouchMove);
-      el.removeEventListener("scrollend", unlock);
-    };
-  }, []);
-
   useEffect(() => {
     const container = laddersRef.current;
     if (!container) return;
@@ -308,7 +270,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
     sideBarSelection === null ? null : findVehicle(sideBarSelection.vehicleId);
 
   return (
-    <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden">
+    <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden [overflow-anchor:none]">
       {sideBarOpen && sideBarVehicle !== null ?
         <div
           className="absolute inset-0 z-modal-backdrop light:bg-black/[.48] dark:bg-black/60 md:hidden"
@@ -332,7 +294,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
           ref={scrollContainerRef}
           data-testid="scroll-container"
           className={className([
-            "relative flex transition-all duration-300 ease-in-out overflow-x-auto snap-x snap-mandatory w-full",
+            "relative flex transition-all duration-300 ease-in-out overflow-x-auto w-full",
           ])}
           // Close sidebar when clicking anywhere in the background
           onClick={close}
