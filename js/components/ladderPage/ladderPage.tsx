@@ -166,13 +166,6 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
         inline: "center",
         block: "start",
       });
-    } else {
-      // scrollIntoView could also scroll vertically, so only scroll horizontally
-      // eslint-disable-next-line better-mutation/no-mutation
-      container.scrollLeft =
-        branch.offsetLeft - (container.clientWidth - branch.offsetWidth) / 2;
-    }
-    if (resetVerticalScrollRef.current) {
       [mainRef.current, scrollContainerRef.current, container].forEach(
         (scroller) => {
           if (scroller) {
@@ -183,6 +176,11 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
       );
       // eslint-disable-next-line better-mutation/no-mutation
       resetVerticalScrollRef.current = false;
+    } else {
+      // scrollIntoView could also scroll vertically, so only scroll horizontally
+      // eslint-disable-next-line better-mutation/no-mutation
+      container.scrollLeft =
+        branch.offsetLeft - (container.clientWidth - branch.offsetWidth) / 2;
     }
   }, [branchPickerSelection, branchPickerClick, sideBarOpen]);
 
