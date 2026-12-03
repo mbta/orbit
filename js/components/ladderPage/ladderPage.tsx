@@ -30,8 +30,6 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
     typeof setTimeout
   > | null>(null);
   const laddersRef = useRef<HTMLDivElement>(null);
-  const mainRef = useRef<HTMLElement>(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
   // Start true so the initial centering also starts at the top of the page
   const resetVerticalScrollRef = useRef(true);
   const centeredSelectionRef = useRef<BranchPickerSelection | null>(null);
@@ -166,14 +164,8 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
         inline: "center",
         block: "start",
       });
-      [mainRef.current, scrollContainerRef.current, container].forEach(
-        (scroller) => {
-          if (scroller) {
-            // eslint-disable-next-line better-mutation/no-mutation
-            scroller.scrollTop = 0;
-          }
-        },
-      );
+      // eslint-disable-next-line better-mutation/no-mutation
+      container.scrollTop = 0;
       // eslint-disable-next-line better-mutation/no-mutation
       resetVerticalScrollRef.current = false;
     } else {
@@ -277,10 +269,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
           }}
         />
       : null}
-      <main
-        ref={mainRef}
-        className="dark:bg-ladder-background-dark light:bg-ladder-background-light flex grow flex-1 min-h-0 overflow-y-auto overflow-x-hidden justify-center"
-      >
+      <main className="dark:bg-ladder-background-dark light:bg-ladder-background-light flex grow flex-1 min-h-0 overflow-y-auto overflow-x-hidden justify-center">
         {sideBarSelection !== null && sideBarVehicle !== null ?
           <SideBar
             searchedCar={sideBarSelection.searchedCar}
@@ -289,7 +278,6 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
           />
         : null}
         <div
-          ref={scrollContainerRef}
           data-testid="scroll-container"
           className={className([
             "relative flex transition-all duration-300 ease-in-out overflow-x-auto w-full",
