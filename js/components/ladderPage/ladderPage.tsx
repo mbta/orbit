@@ -287,7 +287,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
           ref={scrollContainerRef}
           data-testid="scroll-container"
           className={className([
-            "relative flex transition-all duration-300 ease-in-out overflow-x-auto snap-x snap-mandatory w-full",
+            "relative flex transition-all duration-300 ease-in-out overflow-x-auto w-full",
           ])}
           // Close sidebar when clicking anywhere in the background
           onClick={close}
