@@ -41,6 +41,14 @@ See [`bin/test`](bin/test), [`mix.exs`](mix.exs), and [`package.json`](package.j
 
 To see code coverage, run `mix test --cover` or `npm run test:jest -- --coverage`. These generate `lcov.info` files which can be viewed with tools like the VSCode extension "Coverage Gutters".
 
+## Tailwind CSS
+
+Orbit's Tailwind configuration is in `css/app.css`. It imports the
+rail-tech-ui theme and scans its bundled components. Orbit-specific branch
+color and Heroicons plugins are in `js/tailwind/`. The old
+`tailwind.config.ts` is retained for reference and is not loaded by the CSS
+build.
+
 ## Docker
 
 To run the Docker container locally, run `docker compose up --build`.
