@@ -560,7 +560,7 @@ export const LadderRungs: Record<RouteId, LadderConfig[]> = {
       },
       {
         id: "place-bmmnl",
-        name: "Beackmont", // Typo matches OCS
+        name: "Beachmont",
         stop_ids: ["70055", "70056"],
         ocs_station_name: "BEACHMONT",
         spacingRatio: 1,
