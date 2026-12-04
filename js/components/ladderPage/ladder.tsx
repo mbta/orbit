@@ -1,5 +1,6 @@
 import {
   DirectionalStopIds,
+  KnownRouteId,
   LadderConfig,
   LadderRungs,
 } from "../../data/stations";
@@ -251,7 +252,7 @@ export const Ladders = ({
   vehicles,
   ref,
 }: {
-  routeId: RouteId;
+  routeId: KnownRouteId;
   sideBarSelection: SelectedVehicle | null;
   setSideBarSelection: (selection: SelectedVehicle | null) => void;
   setBranchPickerSelection: (selection: BranchPickerSelection) => void;

@@ -65,6 +65,26 @@ describe("sidebar", () => {
     expect(view.getByText("Next Trip")).toBeInTheDocument();
   });
 
+  test("does not crash if vehicle has unexpected routeId", () => {
+    const view = render(
+      <SideBar
+        searchedCar={null}
+        vehicle={vehicleFactory.build({
+          vehiclePosition: vehiclePositionFactory.build({
+            routeId: "Chartreuse",
+          }),
+          ocsTrips: {
+            current: ocsTripFactory.build({
+              nextUid: "22222222",
+            }),
+          },
+        })}
+        close={() => {}}
+      />,
+    );
+    expect(view.getByText("1814")).toBeInTheDocument();
+  });
+
   describe("Trips", () => {
     describe("scheduled", () => {
       test("shows origin and destination stations if present", () => {
