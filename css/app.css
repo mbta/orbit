@@ -7,8 +7,11 @@
 @plugin "../js/tailwind/branchColor.ts";
 @plugin "../js/tailwind/heroicons.ts";
 
+/* allows for the application of light vs. dark theming when the <html> class has the corresponding prefix */
+/* this is the CSS-first tailwind v4 version of the addVariant() plugins */
 @custom-variant light (&:where(html.light *));
 @custom-variant dark (&:where(html.dark *, html:not(.light):not(.dark) *));
+/* allows for the application of variants in CoreComponents (Phoenix LiveView) */
 @custom-variant phx-click-loading (&.phx-click-loading, .phx-click-loading &);
 @custom-variant phx-submit-loading (&.phx-submit-loading, .phx-submit-loading &);
 @custom-variant phx-change-loading (&.phx-change-loading, .phx-change-loading &);
