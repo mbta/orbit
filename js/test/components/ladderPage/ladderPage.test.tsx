@@ -606,14 +606,8 @@ describe("LadderPage branch centering", () => {
     showBranchPicker();
 
     container.scrollTop = 400;
-    const pageScroller = view.getByRole("main");
-    pageScroller.scrollTop = 400;
-    const intermediateScroller = view.getByTestId("scroll-container");
-    intermediateScroller.scrollTop = 400;
     const scrollTo = watchBranchScroll(view, 2);
     scrollTo.mockImplementation(() => {
-      pageScroller.scrollTop = 200;
-      intermediateScroller.scrollTop = 200;
       container.scrollTop = 200;
     });
 
@@ -630,8 +624,6 @@ describe("LadderPage branch centering", () => {
     });
     expect(scrollTo).toHaveBeenCalledTimes(1);
     expect(container.scrollTop).toBe(0);
-    expect(pageScroller.scrollTop).toBe(0);
-    expect(intermediateScroller.scrollTop).toBe(0);
   });
 
   test("clicking the Alewife branch button centers the Alewife ladder", async () => {
@@ -693,22 +685,36 @@ describe("LadderPage branch centering", () => {
     const pageScroller = view.getByRole("main");
     pageScroller.scrollTop = 300;
     const scrollTo = watchBranchScroll(view, 2);
+    jest.mocked(HTMLElement.prototype.scrollIntoView).mockClear();
     await user.click(view.getByRole("button", { name: /2001/ }));
 
-    expect(scrollTo).toHaveBeenCalledWith({
-      inline: "center",
-      block: "nearest",
-      behavior: "auto",
-    });
-    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo).not.toHaveBeenCalled();
+    // The pill itself should not scroll vertically
+    expect(HTMLElement.prototype.scrollIntoView).not.toHaveBeenCalled();
     expect(container.scrollTop).toBe(400);
     expect(pageScroller.scrollTop).toBe(300);
+  });
+
+  test("searching for a car selects its branch", async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const view = render(<LadderPage routeId="Red" />);
+    fakeLayout(view);
+    showBranchPicker();
+    const braintreeButton = within(view.getByTestId("branch-picker")).getByRole(
+      "button",
+      { name: "Braintree" },
+    );
+    expect(braintreeButton).not.toHaveClass("bg-heavy-rail-braintree");
+
+    await user.type(view.getByPlaceholderText("Car #"), "876{Enter}");
+
+    expect(braintreeButton).toHaveClass("bg-heavy-rail-braintree");
   });
 
   test("re-selecting the current branch centers it and resets vertical scroll", async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     const view = render(<LadderPage routeId="Red" />);
-    fakeLayout(view);
+    const container = fakeLayout(view);
     showBranchPicker();
 
     const scrollTo = watchBranchScroll(view, 1);
@@ -717,8 +723,7 @@ describe("LadderPage branch centering", () => {
       { name: "Ashmont" },
     );
     await user.click(ashmontButton);
-    const intermediateScroller = view.getByTestId("scroll-container");
-    intermediateScroller.scrollTop = 400;
+    container.scrollTop = 400;
     await user.click(ashmontButton);
 
     expect(scrollTo).toHaveBeenCalledTimes(2);
@@ -727,7 +732,7 @@ describe("LadderPage branch centering", () => {
       block: "start",
       behavior: "auto",
     });
-    expect(intermediateScroller.scrollTop).toBe(0);
+    expect(container.scrollTop).toBe(0);
   });
 
   test("does not throw when rendering without faked layout metrics", () => {

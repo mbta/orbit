@@ -14,7 +14,7 @@ import { Ladder, proportionBetweenLatLngs, StationId } from "rail-tech-ui";
 import type { VehicleSelection } from "rail-tech-ui/dist/src/components/ladderPage/types";
 import { RoutePatternId } from "rail-tech-ui/dist/src/models/route";
 import type { TrainLoc } from "rail-tech-ui/dist/src/models/trainLocation";
-import { ReactElement, Ref } from "react";
+import { ReactElement, Ref, useEffect } from "react";
 
 const PROPORTIONAL_PROGRESS_THRESHOLD = 0.5;
 
@@ -274,6 +274,23 @@ export const Ladders = ({
     : null;
   const selected = selectedVehicle?.vehiclePosition.cars ?? null;
 
+  // A search can match a car on any branch, so select its branch to center it
+  const searchedVehicleId =
+    sideBarSelection?.searchedCar !== undefined ?
+      sideBarSelection.vehicleId
+    : null;
+  const searchedBranch = Array.from(vehiclesByBranch.values()).findIndex(
+    (branchVehicles) =>
+      branchVehicles.some(
+        (vehicle) => vehicle.vehiclePosition.vehicleId === searchedVehicleId,
+      ),
+  );
+  useEffect(() => {
+    if (searchedBranch >= 0) {
+      setBranchPickerSelection(searchedBranch);
+    }
+  }, [searchedVehicleId, searchedBranch, setBranchPickerSelection]);
+
   return (
     <div
       ref={ref}
@@ -305,8 +322,11 @@ export const Ladders = ({
                 labelMode="lead"
                 trainLocs={branchVehicles.map(vehicleToTrainLoc)}
                 stationSelection={null}
-                // TODO: split scrolling to a train and highlighting a train in rail-tech-ui
-                scrollToConsist={selected}
+                // rail-tech-ui also scrolls the pill vertically, so only do that
+                // for searches, not when clicking a pill
+                scrollToConsist={
+                  sideBarSelection?.searchedCar !== undefined ? selected : null
+                }
                 onVehicleSelection={(selection) => {
                   onVehicleSelection(selection, branch);
                 }}
