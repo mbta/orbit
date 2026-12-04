@@ -278,7 +278,6 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
           />
         : null}
         <div
-          data-testid="scroll-container"
           className={className([
             "relative flex transition-all duration-300 ease-in-out overflow-x-auto w-full",
           ])}
