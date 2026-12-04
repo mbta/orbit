@@ -1,8 +1,7 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-import { LadderRungs } from "../../data/stations";
+import { KnownRouteId, LadderRungs } from "../../data/stations";
 import { useVehicles } from "../../hooks/useVehicles";
-import { RouteId } from "../../models/common";
 import { Vehicle } from "../../models/vehicle";
 import { trackSideBarOpened } from "../../telemetry/trackingEvents";
 import { className } from "../../util/dom";
@@ -16,7 +15,11 @@ import { ReactElement, useCallback, useEffect, useRef, useState } from "react";
 const NO_VEHICLES: Vehicle[] = [];
 
 // Ashmont, the middle ladder
-export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
+export const LadderPage = ({
+  routeId,
+}: {
+  routeId: KnownRouteId;
+}): ReactElement => {
   const defaultBranch: BranchPickerSelection = routeId === "Red" ? 1 : 0;
   const hasMultipleBranches = LadderRungs[routeId].length > 1;
   const vehicles = useVehicles(routeId) ?? NO_VEHICLES;
