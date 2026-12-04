@@ -64,15 +64,16 @@ const makeMockPush = (): {
   receive: (status: PushStatus, response: unknown) => void;
 } => {
   const callbacks: [PushStatus, (response: unknown) => unknown][] = [];
-  const push = {
+  class MockPush {
     receive: (
       status: PushStatus,
       callback: (response?: unknown) => unknown,
-    ) => {
+    ) => MockPush = (status, callback) => {
       callbacks.push([status, callback]);
-      return push;
-    },
-  } as jest.Mocked<Push>;
+      return this;
+    };
+  }
+  const push = new MockPush() as Partial<Push> as jest.Mocked<Push>;
   return {
     push,
     receive: (status: PushStatus, response: unknown) => {
