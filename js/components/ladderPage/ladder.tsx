@@ -141,7 +141,7 @@ export type SelectedVehicle = {
   searchedCar?: CarId | null;
 };
 
-const matchingLadderRungsForVehicle = (
+export const matchingLadderRungsForVehicle = (
   vehicle: Vehicle,
   ladderRungsForRoute: LadderConfig[],
 ): LadderConfig | undefined => {

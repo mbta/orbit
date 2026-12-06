@@ -286,6 +286,7 @@ export const LadderPage = ({ routeId }: { routeId: RouteId }): ReactElement => {
         >
           <SearchBar
             vehicles={vehicles}
+            routeId={routeId}
             query={searchQuery}
             onSearchMatch={onSearchMatch}
             onSearchCleared={onSearchCleared}

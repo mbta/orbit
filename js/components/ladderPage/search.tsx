@@ -2,6 +2,8 @@ import { CarId, RouteId } from "../../models/common";
 import { Vehicle } from "../../models/vehicle";
 import { remapLabel } from "../../util/consist";
 import { ReactElement, useCallback, useEffect, useRef, useState } from "react";
+import { LadderRungs } from "../../data/stations";
+import { matchingLadderRungsForVehicle } from "./ladder";
 
 export type VehicleSearchMatch = {
   vehicle: Vehicle;
@@ -25,8 +27,18 @@ const searchableValuesForCar = (car: CarId, routeId: RouteId): Set<string> => {
 const findVehicleMatch = (
   vehicles: Vehicle[],
   search: string,
+  routeId: RouteId,
 ): VehicleSearchMatch | null => {
-  for (const vehicle of vehicles) {
+  const ladderRungsForRoute = LadderRungs[routeId];
+  
+  // Filter to only vehicles that are visible on the ladder
+  const ladderVisibleVehicles = vehicles.filter(
+    (vehicle) =>
+      matchingLadderRungsForVehicle(vehicle, ladderRungsForRoute) !==
+      undefined,
+  );
+
+  for (const vehicle of ladderVisibleVehicles) {
     for (const car of vehicle.vehiclePosition.cars) {
       const searchableValues = searchableValuesForCar(
         car,
@@ -46,12 +58,14 @@ const findVehicleMatch = (
 
 export const SearchBar = ({
   vehicles,
+  routeId,
   query,
   onSearchMatch,
   onSearchCleared,
   onQueryChange,
 }: {
   vehicles: Vehicle[];
+  routeId: RouteId;
   query: string;
   onSearchMatch: (match: VehicleSearchMatch) => boolean;
   onSearchCleared: () => void;
@@ -74,7 +88,7 @@ export const SearchBar = ({
 
     inputRef.current?.blur();
 
-    const match = findVehicleMatch(vehicles, trimmed);
+    const match = findVehicleMatch(vehicles, trimmed, routeId);
     if (match === null) {
       onSearchCleared();
       setErrorMessage(`⚠️ No trains matched your search`);
@@ -83,7 +97,7 @@ export const SearchBar = ({
 
     onSearchMatch(match);
     setErrorMessage(null);
-  }, [onSearchCleared, onSearchMatch, query, vehicles]);
+  }, [onSearchCleared, onSearchMatch, query, routeId, vehicles]);
 
   const clearSearch = useCallback(() => {
     onQueryChange("");
