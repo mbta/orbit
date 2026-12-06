@@ -474,7 +474,13 @@ describe("LadderPage SideBar", () => {
         },
       ])(
         "finds a car on a vehicle in transit $description",
-        async ({ stationId, stopId, directionId, position, routePatternId }) => {
+        async ({
+          stationId,
+          stopId,
+          directionId,
+          position,
+          routePatternId,
+        }) => {
           mockUseVehicles.mockReturnValue([
             vehicleFactory.build({
               vehiclePosition: vehiclePositionFactory.build({

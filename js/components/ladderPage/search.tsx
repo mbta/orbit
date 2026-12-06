@@ -1,9 +1,9 @@
+import { LadderRungs } from "../../data/stations";
 import { CarId, RouteId } from "../../models/common";
 import { Vehicle } from "../../models/vehicle";
 import { remapLabel } from "../../util/consist";
-import { ReactElement, useCallback, useEffect, useRef, useState } from "react";
-import { LadderRungs } from "../../data/stations";
 import { matchingLadderRungsForVehicle } from "./ladder";
+import { ReactElement, useCallback, useEffect, useRef, useState } from "react";
 
 export type VehicleSearchMatch = {
   vehicle: Vehicle;
@@ -30,21 +30,18 @@ const findVehicleMatch = (
   routeId: RouteId,
 ): VehicleSearchMatch | null => {
   const ladderRungsForRoute = LadderRungs[routeId];
-  
-  // Filter to only vehicles that are visible on the ladder
-  const ladderVisibleVehicles = vehicles.filter(
-    (vehicle) =>
-      matchingLadderRungsForVehicle(vehicle, ladderRungsForRoute) !==
-      undefined,
-  );
 
-  for (const vehicle of ladderVisibleVehicles) {
+  for (const vehicle of vehicles) {
     for (const car of vehicle.vehiclePosition.cars) {
       const searchableValues = searchableValuesForCar(
         car,
         vehicle.vehiclePosition.routeId,
       );
-      if (searchableValues.has(search)) {
+      if (
+        searchableValues.has(search) &&
+        matchingLadderRungsForVehicle(vehicle, ladderRungsForRoute) !==
+          undefined
+      ) {
         return {
           vehicle,
           matchedCar: car,
