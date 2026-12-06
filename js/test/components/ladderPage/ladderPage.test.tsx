@@ -397,6 +397,131 @@ describe("LadderPage SideBar", () => {
       ).not.toBeInTheDocument();
       expect(input).toHaveValue("");
     });
+
+    describe("only matches vehicles shown on the ladder", () => {
+      const searchFor = async (car: string) => {
+        const user = userEvent.setup();
+        const view = render(<LadderPage routeId="Red" />);
+        await user.type(view.getByPlaceholderText("Car #"), `${car}{Enter}`);
+        return view;
+      };
+
+      const expectMatch = (view: ReturnType<typeof render>) => {
+        expect(
+          view.queryByText("⚠️ No trains matched your search"),
+        ).not.toBeInTheDocument();
+        expect(view.getByRole("button", { name: "Close" })).toBeInTheDocument();
+      };
+
+      test.each([
+        {
+          description: "stopped at a station",
+          stationId: "place-davis",
+          stopId: "70064",
+          stopStatus: StopStatus.StoppedAt,
+        },
+        {
+          description: "in transit between stations",
+          stationId: "place-portr",
+          stopId: "70066",
+          stopStatus: StopStatus.InTransitTo,
+        },
+      ])(
+        "finds a car on a vehicle $description",
+        async ({ stationId, stopId, stopStatus }) => {
+          mockUseVehicles.mockReturnValue([
+            vehicleFactory.build({
+              vehiclePosition: vehiclePositionFactory.build({
+                cars: ["1600", "1601"],
+                label: "1600",
+                stationId,
+                stopId,
+                stopStatus,
+              }),
+            }),
+          ]);
+
+          expectMatch(await searchFor("1601"));
+        },
+      );
+
+      // Positions are under the 0.5 progress threshold, so these vehicles are
+      // placed on a ladder by their progress between Andrew and JFK
+      test.each([
+        {
+          description: "southbound to JFK",
+          stationId: "place-jfk",
+          stopId: "70085",
+          directionId: 0,
+          position: { latitude: 42.32877, longitude: -71.057591 },
+          routePatternId: "Red-1-0",
+        },
+        {
+          description: "northbound to Andrew from Ashmont",
+          stationId: "place-andrw",
+          stopId: "70084",
+          directionId: 1,
+          position: { latitude: 42.322198, longitude: -71.05283 },
+          routePatternId: "Red-1-1",
+        },
+        {
+          description: "northbound to Andrew from Braintree",
+          stationId: "place-andrw",
+          stopId: "70084",
+          directionId: 1,
+          position: { latitude: 42.322198, longitude: -71.05283 },
+          routePatternId: "Red-3-1",
+        },
+      ])(
+        "finds a car on a vehicle in transit $description",
+        async ({ stationId, stopId, directionId, position, routePatternId }) => {
+          mockUseVehicles.mockReturnValue([
+            vehicleFactory.build({
+              vehiclePosition: vehiclePositionFactory.build({
+                cars: ["1700", "1701"],
+                label: "1700",
+                stationId,
+                stopId,
+                directionId,
+                position,
+                stopStatus: StopStatus.InTransitTo,
+              }),
+              tripUpdate: tripUpdateFactory.build({
+                direction: directionId,
+                routePatternId,
+              }),
+            }),
+          ]);
+
+          expectMatch(await searchFor("1701"));
+        },
+      );
+
+      test("does not find a car on a vehicle that isn't shown on the ladder", async () => {
+        mockUseVehicles.mockReturnValue([
+          vehicleFactory.build(),
+          vehicleFactory.build({
+            vehiclePosition: vehiclePositionFactory.build({
+              cars: ["1900", "1901"],
+              label: "1900",
+              stationId: null,
+              stopId: null,
+              vehicleId: "R-OFF-LADDER",
+            }),
+          }),
+        ]);
+
+        const view = await searchFor("1901");
+
+        expect(view.queryByText("1900")).not.toBeInTheDocument();
+        expect(
+          view.getByText("⚠️ No trains matched your search"),
+        ).toBeInTheDocument();
+        expect(
+          view.queryByRole("button", { name: "Close" }),
+        ).not.toBeInTheDocument();
+      });
+    });
   });
 
   describe("without red line sidebar permissions", () => {
