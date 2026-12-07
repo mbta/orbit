@@ -286,8 +286,9 @@ export const LadderPage = ({
           />
         : null}
         <div
+          // Ladder content container
           className={className([
-            "relative transition-all duration-300 ease-in-out overflow-x-auto w-full",
+            "relative transition-all duration-300 ease-in-out w-full",
           ])}
           // Close sidebar when clicking anywhere in the background
           onClick={close}
@@ -307,25 +308,25 @@ export const LadderPage = ({
             setBranchPickerSelection={setBranchPickerSelection}
             sideBarSelection={sideBarSelection}
           />
+          {hasMultipleBranches && isOverflowing && (
+            <div
+              className="dark:bg-ladder-background-dark light:bg-ladder-background-light flex shrink-0 justify-center"
+              data-testid="branch-picker-container"
+              onClick={(event) => {
+                if (event.target === event.currentTarget) {
+                  close();
+                }
+              }}
+            >
+              <BranchPicker
+                route={routeId}
+                selection={branchPickerSelection}
+                setSelection={onBranchPickerSelection}
+              />
+            </div>
+          )}
         </div>
       </main>
-      {hasMultipleBranches && isOverflowing && (
-        <div
-          className="dark:bg-ladder-background-dark light:bg-ladder-background-light flex shrink-0 justify-center"
-          data-testid="branch-picker-container"
-          onClick={(event) => {
-            if (event.target === event.currentTarget) {
-              close();
-            }
-          }}
-        >
-          <BranchPicker
-            route={routeId}
-            selection={branchPickerSelection}
-            setSelection={onBranchPickerSelection}
-          />
-        </div>
-      )}
     </div>
   );
 };
