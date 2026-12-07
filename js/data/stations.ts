@@ -313,6 +313,10 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
           ["Oak Grove-01", 1],
           ["Oak Grove-02", 0],
         ]),
+        externalUrl:
+          OCS_HOST ?
+            `http://${OCS_HOST}/Train/sched_trip.php?transitline=ORANGE%20LINE&station=OAK%20GROVE`
+          : "",
       },
       {
         id: "place-mlmnl",
@@ -469,6 +473,10 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
           ["Forest Hills-01", 1],
           ["Forest Hills-02", 0],
         ]),
+        externalUrl:
+          OCS_HOST ?
+            `http://${OCS_HOST}/Train/sched_trip.php?transitline=ORANGE%20LINE&station=FOREST%20HILLS`
+          : "",
       },
       {
         id: "arrow-bottom",
@@ -500,6 +508,10 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
         ocs_station_name: "BOWDOIN",
         spacingRatio: 2.33,
         location: { latitude: 42.361365, longitude: -71.062037 },
+        externalUrl:
+          OCS_HOST ?
+            `http://${OCS_HOST}/Train/sched_trip.php?transitline=BLUE%20LINE&station=BOWDOIN`
+          : "",
       },
       {
         id: "place-gover",
@@ -588,6 +600,10 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
         ocs_station_name: "WONDERLAND",
         spacingRatio: 2.67,
         location: { latitude: 42.413514, longitude: -70.991714 },
+        externalUrl:
+          OCS_HOST ?
+            `http://${OCS_HOST}/Train/sched_trip.php?transitline=BLUE%20LINE&station=WONDERLAND`
+          : "",
       },
       {
         id: "arrow-bottom",
