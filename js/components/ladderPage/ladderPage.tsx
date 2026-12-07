@@ -277,7 +277,7 @@ export const LadderPage = ({
           }}
         />
       : null}
-      <main className="dark:bg-ladder-background-dark light:bg-ladder-background-light flex grow flex-1 min-h-0 overflow-y-auto overflow-x-hidden justify-center">
+      <main className="dark:bg-ladder-background-dark light:bg-ladder-background-light flex grow flex-1 min-h-0 justify-center">
         {sideBarSelection !== null && sideBarVehicle !== null ?
           <SideBar
             searchedCar={sideBarSelection.searchedCar}
@@ -287,7 +287,7 @@ export const LadderPage = ({
         : null}
         <div
           className={className([
-            "relative flex transition-all duration-300 ease-in-out overflow-x-auto w-full",
+            "relative transition-all duration-300 ease-in-out overflow-x-auto w-full",
           ])}
           // Close sidebar when clicking anywhere in the background
           onClick={close}

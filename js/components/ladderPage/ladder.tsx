@@ -336,7 +336,7 @@ export const Ladders = ({
       ref={ref}
       data-testid="ladders-scroll-container"
       className={className([
-        "relative flex z-0 w-full h-full overflow-x-auto",
+        "relative flex z-0 w-full min-h-full overflow-x-auto",
         sideBarSelection !== null ?
           "justify-start pl-80 scroll-pl-80 min-[2000px]:justify-center min-[2000px]:pl-0 min-[2000px]:scroll-pl-0"
         : routeId === "Red" ? "justify-start min-[1485px]:justify-center"
@@ -355,7 +355,7 @@ export const Ladders = ({
               key={index}
               data-branch={branch}
               data-testid={`ladder-branch-${branch}`}
-              className="h-full mx-40 mt-28"
+              className="min-h-full mx-40 mt-28 border border-white"
             >
               <Ladder
                 trainsClickable
