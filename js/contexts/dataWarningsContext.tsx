@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext, useState } from "react";
 
-export type DataWarning = "vehicle_positions_stale";
+export type DataWarning = "vehicle_positions_stale" | "test_warning";
 export type DataWarnings = Set<DataWarning>;
 
 const DataWarningsContext = createContext<
@@ -15,7 +15,9 @@ const DataWarningsContext = createContext<
   },
 ]);
 export const DataWarningsProvider = ({ children }: { children: ReactNode }) => {
-  const [warnings, setWarnings] = useState<DataWarnings>(new Set());
+  const [warnings, setWarnings] = useState<DataWarnings>(
+    new Set(["test_warning"]),
+  );
   const addWarning: (warning: DataWarning) => void = (warning: DataWarning) => {
     setWarnings((warnings) => {
       const newSet = new Set(warnings);
