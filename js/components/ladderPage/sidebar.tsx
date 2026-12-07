@@ -75,6 +75,8 @@ const processVehicleConsist = (
 };
 
 const headerSymbol = (vehicle: Vehicle) => {
+  if (vehicle.vehiclePosition.routeId === "Blue") return "B";
+  if (vehicle.vehiclePosition.routeId === "Orange") return "O";
   const routePatternId = vehicle.tripUpdate?.routePatternId;
   if (routePatternId) {
     if (["Red-1-0", "Red-1-1"].includes(routePatternId)) return "A";
@@ -95,6 +97,8 @@ const SideBarHeader = ({ vehicle }: { vehicle: Vehicle }) => {
   const symbol = headerSymbol(vehicle);
   const theme =
     !vehicle.vehiclePosition.revenue ? TrainThemes.gray
+    : vehicle.vehiclePosition.routeId === "Blue" ? TrainThemes.blue
+    : vehicle.vehiclePosition.routeId === "Orange" ? TrainThemes.orange
     : symbol === "A" ? TrainThemes.ashmont
     : TrainThemes.braintree;
   return (
@@ -205,7 +209,10 @@ const CurrentLocation = ({ vehicle }: { vehicle: Vehicle }) => {
           : "Next stop"}
           &nbsp;
           <span className="font-bold">
-            {gtfsIdToDisplayName(vehicle.vehiclePosition.stationId) ?? "--"}
+            {gtfsIdToDisplayName(
+              vehicle.vehiclePosition.stationId,
+              vehicle.vehiclePosition.routeId,
+            ) ?? "--"}
           </span>
         </div>
       </div>
