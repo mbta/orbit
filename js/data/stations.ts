@@ -7,7 +7,14 @@ export type LadderConfig = Station[];
 
 const OCS_HOST = getMetaContent("ocsHost");
 
-export const LadderRungs: Record<RouteId, LadderConfig[]> = {
+// TODO: Change RouteId type to match this union across the codebase,
+// and validate when parsing from the backend.
+export type KnownRouteId = "Red" | "Orange" | "Blue";
+export const isKnownRouteId = (routeId: string): routeId is KnownRouteId => {
+  return routeId === "Red" || routeId === "Orange" || routeId === "Blue";
+};
+
+export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
   Red: [
     // Alewife <-> Andrew
     [
@@ -632,7 +639,9 @@ export const gtfsIdToDisplayName = (
   if (!gtfsId) return undefined;
 
   const allStations =
-    routeId ? LadderRungs[routeId].flat() : Object.values(LadderRungs).flat(2);
+    routeId !== undefined && isKnownRouteId(routeId) ?
+      LadderRungs[routeId].flat()
+    : Object.values(LadderRungs).flat(2);
   const station = allStations.find((s) => s.id === gtfsId);
   if (!station) return undefined;
 
