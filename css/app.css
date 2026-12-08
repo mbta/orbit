@@ -7,28 +7,20 @@
 @plugin "../js/tailwind/branchColor.ts";
 @plugin "../js/tailwind/heroicons.ts";
 
-/* allows for the application of light vs. dark theming when the <html> class has the corresponding prefix */
-/* this is the CSS-first tailwind v4 version of the addVariant() plugins */
+/* Orbit uses the theme selected on <html> and defaults to dark. */
 @custom-variant light (&:where(html.light *));
 @custom-variant dark (&:where(html.dark *, html:not(.light):not(.dark) *));
-/* allows for the application of variants in CoreComponents (Phoenix LiveView) */
-@custom-variant phx-click-loading (&.phx-click-loading, .phx-click-loading &);
+/* Preserve submit loading styles in Phoenix CoreComponents. */
 @custom-variant phx-submit-loading (&.phx-submit-loading, .phx-submit-loading &);
-@custom-variant phx-change-loading (&.phx-change-loading, .phx-change-loading &);
 
 @theme {
-  --radius-4xl: 2rem;
-  --color-crimson: #960018;
-  --color-tangerine: #cf8300;
   --color-blue: #003da5;
   --color-green: #145a06;
-  --color-gray-100: #f6f6f6;
   --color-gray-200: #e8e8e8;
   --color-gray-300: #929292;
   --color-gray-400: #494f5c;
   --color-gray-500: #1c1e23;
   --color-red-200: #ff4531;
-  --z-index-layout: 1000;
   --z-index-object: 2000;
   --z-index-header: 2500;
   --z-index-modal-backdrop: 3000;
