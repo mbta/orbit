@@ -259,7 +259,7 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
       {
         id: "place-qamnl",
         stop_ids: ["70103", "70104"],
-        name: "Quincy Adams",
+        name: "Quincy\nAdams",
         ocs_station_name: "QUINCY ADAMS",
         spacingRatio: 7,
         location: { latitude: 42.233391, longitude: -71.007153 },
