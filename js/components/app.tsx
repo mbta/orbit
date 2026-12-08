@@ -83,7 +83,8 @@ const router = createBrowserRouter([
       <DataWarningsProvider>
         <AppcuesTrackPage />
         <div className="flex flex-col app-wrapper dark:bg-ladder-background-dark light:bg-ladder-background-light">
-          <div className="sticky top-0 z-header">
+          <div className="border border-[#ffff00] border-2">
+            {/* className="sticky top-0 z-header"> */}
             <Banner />
             <Header />
           </div>

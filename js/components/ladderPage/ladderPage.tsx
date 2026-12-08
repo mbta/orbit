@@ -101,6 +101,7 @@ export const LadderPage = ({
     const el = laddersRef.current;
     if (!el) return;
     const check = () => {
+      console.log("is overflowing:", el.scrollWidth > el.clientWidth);
       setIsOverflowing(el.scrollWidth > el.clientWidth);
     };
 
@@ -267,6 +268,8 @@ export const LadderPage = ({
   const sideBarVehicle =
     sideBarSelection === null ? null : findVehicle(sideBarSelection.vehicleId);
 
+  console.log("show pickers?", hasMultipleBranches && isOverflowing);
+
   return (
     <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden [overflow-anchor:none]">
       {sideBarOpen && sideBarVehicle !== null ?
@@ -277,7 +280,14 @@ export const LadderPage = ({
           }}
         />
       : null}
-      <main className="dark:bg-ladder-background-dark light:bg-ladder-background-light flex grow flex-1 min-h-0 justify-center">
+      <main
+        className={className([
+          "dark:bg-ladder-background-dark light:bg-ladder-background-light",
+          "flex grow flex-1 min-h-0 justify-center",
+          "border border-[#ff0000] border-4",
+          "overflow-hidden",
+        ])}
+      >
         {sideBarSelection !== null && sideBarVehicle !== null ?
           <SideBar
             searchedCar={sideBarSelection.searchedCar}
@@ -289,6 +299,7 @@ export const LadderPage = ({
           // Ladder content container
           className={className([
             "relative transition-all duration-300 ease-in-out w-full",
+            // "flex flex-col justify-end items-center",
           ])}
           // Close sidebar when clicking anywhere in the background
           onClick={close}
@@ -308,9 +319,14 @@ export const LadderPage = ({
             setBranchPickerSelection={setBranchPickerSelection}
             sideBarSelection={sideBarSelection}
           />
-          {hasMultipleBranches && isOverflowing && (
+          {/* {hasMultipleBranches && isOverflowing && (
             <div
-              className="dark:bg-ladder-background-dark light:bg-ladder-background-light flex shrink-0 justify-center"
+              className={className([
+                "absolute bottom-0 mx-auto",
+                "dark:bg-ladder-background-dark light:bg-ladder-background-light",
+                // "flex shrink-0 justify-center",
+                "border border-white",
+              ])}
               data-testid="branch-picker-container"
               onClick={(event) => {
                 if (event.target === event.currentTarget) {
@@ -324,7 +340,7 @@ export const LadderPage = ({
                 setSelection={onBranchPickerSelection}
               />
             </div>
-          )}
+          )} */}
         </div>
       </main>
     </div>
