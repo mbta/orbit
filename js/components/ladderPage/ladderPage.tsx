@@ -268,58 +268,60 @@ export const LadderPage = ({
   const sideBarVehicle =
     sideBarSelection === null ? null : findVehicle(sideBarSelection.vehicleId);
 
-  console.log("show pickers?", hasMultipleBranches && isOverflowing);
+  // console.log("show pickers?", hasMultipleBranches && isOverflowing);
 
   return (
-    <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden [overflow-anchor:none]">
-      {sideBarOpen && sideBarVehicle !== null ?
+    // <div className="relative flex flex-col flex-1 min-h-0 overflow-hidden [overflow-anchor:none]">
+    /* {sideBarOpen && sideBarVehicle !== null ?
         <div
           className="absolute inset-0 z-modal-backdrop light:bg-black/[.48] dark:bg-black/60 md:hidden"
           onClick={() => {
             setSideBarSelection(null);
           }}
         />
+      : null} */
+    <main
+      className={className([
+        "dark:bg-ladder-background-dark light:bg-ladder-background-light",
+        // This makes the <main> element extend to bottom of viewport, and it
+        // then becomes the scroll container. Is that what we want?
+        "relative flex grow flex-1 min-h-0 justify-center overflow-auto",
+        "border border-[#ff00ff] border-1",
+      ])}
+    >
+      {sideBarSelection !== null && sideBarVehicle !== null ?
+        <SideBar
+          searchedCar={sideBarSelection.searchedCar}
+          vehicle={sideBarVehicle}
+          close={close}
+        />
       : null}
-      <main
+      <div
+        // Ladder content container
         className={className([
-          "dark:bg-ladder-background-dark light:bg-ladder-background-light",
-          "flex grow flex-1 min-h-0 justify-center",
           "border border-[#ff0000] border-4",
-          "overflow-hidden",
+          "relative transition-all duration-300 ease-in-out w-full",
+          // "flex flex-col justify-end items-center",
         ])}
+        // Close sidebar when clicking anywhere in the background
+        onClick={close}
       >
-        {sideBarSelection !== null && sideBarVehicle !== null ?
-          <SideBar
-            searchedCar={sideBarSelection.searchedCar}
-            vehicle={sideBarVehicle}
-            close={close}
-          />
-        : null}
-        <div
-          // Ladder content container
-          className={className([
-            "relative transition-all duration-300 ease-in-out w-full",
-            // "flex flex-col justify-end items-center",
-          ])}
-          // Close sidebar when clicking anywhere in the background
-          onClick={close}
-        >
-          <SearchBar
-            vehicles={vehicles}
-            query={searchQuery}
-            onSearchMatch={onSearchMatch}
-            onSearchCleared={onSearchCleared}
-            onQueryChange={onQueryChange}
-          />
-          <Ladders
-            ref={laddersRef}
-            routeId={routeId}
-            vehicles={vehicles}
-            setSideBarSelection={openSideBarFromLadder}
-            setBranchPickerSelection={setBranchPickerSelection}
-            sideBarSelection={sideBarSelection}
-          />
-          {/* {hasMultipleBranches && isOverflowing && (
+        <SearchBar
+          vehicles={vehicles}
+          query={searchQuery}
+          onSearchMatch={onSearchMatch}
+          onSearchCleared={onSearchCleared}
+          onQueryChange={onQueryChange}
+        />
+        <Ladders
+          ref={laddersRef}
+          routeId={routeId}
+          vehicles={vehicles}
+          setSideBarSelection={openSideBarFromLadder}
+          setBranchPickerSelection={setBranchPickerSelection}
+          sideBarSelection={sideBarSelection}
+        />
+        {/* {hasMultipleBranches && isOverflowing && (
             <div
               className={className([
                 "absolute bottom-0 mx-auto",
@@ -341,8 +343,8 @@ export const LadderPage = ({
               />
             </div>
           )} */}
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
+    // </div>
   );
 };

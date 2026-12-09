@@ -335,9 +335,19 @@ export const Ladders = ({
     <div
       ref={ref}
       data-testid="ladders-scroll-container"
+      onScroll={(event) => {
+        if (ref) {
+          console.log(
+            "y scroll",
+            ref.current.clientHeight,
+            ref.current.scrollHeight,
+            ref.current.scrollTop,
+          );
+        }
+      }}
       className={className([
-        "border border-white border-2",
-        "relative flex z-0 w-full min-h-full overflow-auto",
+        "border border-[#00ff00] border-8",
+        "relative flex z-0 h-full w-full overflow-auto",
         sideBarSelection !== null ?
           "justify-start pl-80 scroll-pl-80 min-[2000px]:justify-center min-[2000px]:pl-0 min-[2000px]:scroll-pl-0"
         : routeId === "Red" ? "justify-start min-[1485px]:justify-center"
