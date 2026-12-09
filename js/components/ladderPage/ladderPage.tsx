@@ -285,7 +285,11 @@ export const LadderPage = ({
         "dark:bg-ladder-background-dark light:bg-ladder-background-light",
         // This makes the <main> element extend to bottom of viewport, and it
         // then becomes the scroll container. Is that what we want?
-        "relative flex grow flex-1 min-h-0 justify-center overflow-auto",
+        // Nevermind - This also truncates the individual ladders, which is part of the original problem.
+        // NOTE: Setting relative here is important because it means the absolute positioning
+        // of the SideBar is relative to this element, instead of to the containing block.
+        "relative",
+        "flex grow flex-1 min-h-0 justify-center overflow-hidden",
         "border border-[#ff00ff] border-1",
       ])}
     >

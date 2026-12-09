@@ -348,10 +348,11 @@ export const Ladders = ({
       className={className([
         "border border-[#00ff00] border-8",
         "relative flex z-0 h-full w-full overflow-auto",
+        "justify-start",
         sideBarSelection !== null ?
-          "justify-start pl-80 scroll-pl-80 min-[2000px]:justify-center min-[2000px]:pl-0 min-[2000px]:scroll-pl-0"
-        : routeId === "Red" ? "justify-start min-[1485px]:justify-center"
-        : "justify-start min-[384px]:justify-center",
+          "pl-80 scroll-pl-80 min-[2000px]:justify-center min-[2000px]:pl-0 min-[2000px]:scroll-pl-0"
+        : routeId === "Red" ? "min-[1485px]:justify-center"
+        : "min-[384px]:justify-center",
       ])}
     >
       {Array.from(vehiclesByBranch.entries()).map(
@@ -366,7 +367,8 @@ export const Ladders = ({
               key={index}
               data-branch={branch}
               data-testid={`ladder-branch-${branch}`}
-              className="min-h-full mx-40 mt-28 border border-white"
+              // IMPORTANT: h-fit is what fixes the sizing of the ladders
+              className="min-h-full mx-40 mt-28 border border-white h-fit"
             >
               <Ladder
                 trainsClickable
