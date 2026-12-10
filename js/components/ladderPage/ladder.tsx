@@ -385,9 +385,10 @@ export const Ladders = ({
                 // IMPORTANT: h-fit is what fixes the sizing of the ladders
                 className={className([
                   // "min-h-full",
+                  "w-60",
                   "min-h-fit",
                   "self-stretch",
-                  "mx-40 mt-28",
+                  "mx-20 mt-28",
                   "border border-white",
                   "snap-center snap-always",
                 ])}
