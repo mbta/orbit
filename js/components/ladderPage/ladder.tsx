@@ -353,7 +353,7 @@ export const Ladders = ({
           // proximity works much better than mandatory, but does sometimes leave scroll at points in between.
           // maybe changing the spacing/sizing will help that.
           // Or maybe there's some way to separate out the X and Y scrolling, maybe via two separate scroll containers?
-          // "snap-x snap-proximity",
+          "snap-x snap-mandatory",
         ])}
       >
         <div
