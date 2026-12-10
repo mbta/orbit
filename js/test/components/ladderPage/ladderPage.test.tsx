@@ -1,4 +1,7 @@
-import { Ladders } from "../../../components/ladderPage/ladder";
+import {
+  groupVehiclesByBranch,
+  Ladders,
+} from "../../../components/ladderPage/ladder";
 import { LadderPage } from "../../../components/ladderPage/ladderPage";
 import { ORBIT_RL_TRAINSTARTERS } from "../../../groups";
 import { useVehicles } from "../../../hooks/useVehicles";
@@ -1026,7 +1029,10 @@ describe("Ladder", () => {
         setSideBarSelection={jest.fn()}
         setBranchPickerSelection={jest.fn()}
         sideBarSelection={null}
-        vehicles={useVehicles("Red") ?? []}
+        vehiclesByBranch={groupVehiclesByBranch(
+          useVehicles("Red") ?? [],
+          "Red",
+        )}
       />,
     );
 
@@ -1066,7 +1072,10 @@ describe("Ladder", () => {
           setSideBarSelection={jest.fn()}
           setBranchPickerSelection={mockSetBranch}
           sideBarSelection={null}
-          vehicles={useVehicles("Red") ?? []}
+          vehiclesByBranch={groupVehiclesByBranch(
+            useVehicles("Red") ?? [],
+            "Red",
+          )}
         />,
       );
 
@@ -1097,7 +1106,10 @@ describe("Ladder", () => {
           setSideBarSelection={jest.fn()}
           setBranchPickerSelection={mockSetBranch}
           sideBarSelection={null}
-          vehicles={useVehicles("Red") ?? []}
+          vehiclesByBranch={groupVehiclesByBranch(
+            useVehicles("Red") ?? [],
+            "Red",
+          )}
         />,
       );
 
@@ -1128,7 +1140,10 @@ describe("Ladder", () => {
           setSideBarSelection={jest.fn()}
           setBranchPickerSelection={mockSetBranch}
           sideBarSelection={null}
-          vehicles={useVehicles("Red") ?? []}
+          vehiclesByBranch={groupVehiclesByBranch(
+            useVehicles("Red") ?? [],
+            "Red",
+          )}
         />,
       );
 
@@ -1156,7 +1171,7 @@ describe("Ladder", () => {
           setSideBarSelection={jest.fn()}
           setBranchPickerSelection={jest.fn()}
           sideBarSelection={null}
-          vehicles={vehicles}
+          vehiclesByBranch={groupVehiclesByBranch(vehicles, "Red")}
         />,
       );
 

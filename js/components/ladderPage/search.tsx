@@ -1,8 +1,6 @@
-import { LadderRungs } from "../../data/stations";
 import { CarId, RouteId } from "../../models/common";
 import { Vehicle } from "../../models/vehicle";
 import { remapLabel } from "../../util/consist";
-import { matchingLadderRungsForVehicle } from "./ladder";
 import { ReactElement, useCallback, useEffect, useRef, useState } from "react";
 
 export type VehicleSearchMatch = {
@@ -24,24 +22,18 @@ const searchableValuesForCar = (car: CarId, routeId: RouteId): Set<string> => {
   return values;
 };
 
+// Expects only vehicles that are placed on a ladder
 const findVehicleMatch = (
   vehicles: Vehicle[],
   search: string,
-  routeId: RouteId,
 ): VehicleSearchMatch | null => {
-  const ladderRungsForRoute = LadderRungs[routeId];
-
   for (const vehicle of vehicles) {
     for (const car of vehicle.vehiclePosition.cars) {
       const searchableValues = searchableValuesForCar(
         car,
         vehicle.vehiclePosition.routeId,
       );
-      if (
-        searchableValues.has(search) &&
-        matchingLadderRungsForVehicle(vehicle, ladderRungsForRoute) !==
-          undefined
-      ) {
+      if (searchableValues.has(search)) {
         return {
           vehicle,
           matchedCar: car,
@@ -55,14 +47,12 @@ const findVehicleMatch = (
 
 export const SearchBar = ({
   vehicles,
-  routeId,
   query,
   onSearchMatch,
   onSearchCleared,
   onQueryChange,
 }: {
   vehicles: Vehicle[];
-  routeId: RouteId;
   query: string;
   onSearchMatch: (match: VehicleSearchMatch) => boolean;
   onSearchCleared: () => void;
@@ -85,7 +75,7 @@ export const SearchBar = ({
 
     inputRef.current?.blur();
 
-    const match = findVehicleMatch(vehicles, trimmed, routeId);
+    const match = findVehicleMatch(vehicles, trimmed);
     if (match === null) {
       onSearchCleared();
       setErrorMessage(`⚠️ No trains matched your search`);
@@ -94,7 +84,7 @@ export const SearchBar = ({
 
     onSearchMatch(match);
     setErrorMessage(null);
-  }, [onSearchCleared, onSearchMatch, query, routeId, vehicles]);
+  }, [onSearchCleared, onSearchMatch, query, vehicles]);
 
   const clearSearch = useCallback(() => {
     onQueryChange("");
