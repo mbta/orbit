@@ -87,7 +87,7 @@ defmodule Orbit.MixProject do
       # meck 1.x fixes it and stays API-compatible for mock's usage; override the pin.
       {:meck, "1.2.0", only: :test, override: true},
       {:oban, "== 2.24.2"},
-      {:phoenix, "== 1.8.17"},
+      {:phoenix, "== 1.8.18"},
       {:phoenix_ecto, "== 4.7.1"},
       {:phoenix_html, "== 4.4.0"},
       {:phoenix_live_dashboard, "== 0.9.1"},
