@@ -333,7 +333,6 @@ export const Ladders = ({
 
   return (
     <div
-      ref={ref}
       data-testid="ladders-scroll-container-y"
       className={className([
         "border border-[#00ff00] border-8",
@@ -344,6 +343,7 @@ export const Ladders = ({
       ])}
     >
       <div
+        ref={ref}
         data-testid="ladders-scroll-container-x"
         className={className([
           "border border-[#ff00ff] border-12",
