@@ -349,6 +349,10 @@ export const Ladders = ({
         "border border-[#00ff00] border-8",
         "relative flex z-0 h-full w-full",
         "overflow-auto",
+        // proximity works much better than mandatory, but does sometimes leave scroll at points in between.
+        // maybe changing the spacing/sizing will help that.
+        // Or maybe there's some way to separate out the X and Y scrolling, maybe via two separate scroll containers?
+        "snap-x snap-proximity",
       ])}
     >
       <div
@@ -385,6 +389,7 @@ export const Ladders = ({
                   "self-stretch",
                   "mx-40 mt-28",
                   "border border-white",
+                  "snap-center snap-always",
                 ])}
               >
                 <Ladder
