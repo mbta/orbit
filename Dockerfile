@@ -15,7 +15,7 @@ RUN mix deps.compile
 
 
 ### Node Deps and Build Frontend
-FROM node:26.14.0-alpine3.25 AS node
+FROM node:26.15.0-alpine3.25 AS node
 
 # npm deps
 ENV NODE_ENV=production
