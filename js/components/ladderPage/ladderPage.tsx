@@ -6,10 +6,17 @@ import { Vehicle } from "../../models/vehicle";
 import { trackSideBarOpened } from "../../telemetry/trackingEvents";
 import { className } from "../../util/dom";
 import { BranchPicker, BranchPickerSelection } from "./branchPicker";
-import { Ladders, SelectedVehicle } from "./ladder";
+import { groupVehiclesByBranch, Ladders, SelectedVehicle } from "./ladder";
 import { SearchBar, VehicleSearchMatch } from "./search";
 import { SideBar } from "./sidebar";
-import { ReactElement, useCallback, useEffect, useRef, useState } from "react";
+import {
+  ReactElement,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 // Without this: each render on L17 will create a new array, causing the useEffect on L49 to run every time
 const NO_VEHICLES: Vehicle[] = [];
@@ -23,6 +30,14 @@ export const LadderPage = ({
   const defaultBranch: BranchPickerSelection = routeId === "Red" ? 1 : 0;
   const hasMultipleBranches = LadderRungs[routeId].length > 1;
   const vehicles = useVehicles(routeId) ?? NO_VEHICLES;
+  const vehiclesByBranch = useMemo(
+    () => groupVehiclesByBranch(vehicles, routeId),
+    [vehicles, routeId],
+  );
+  const ladderVehicles = useMemo(
+    () => Array.from(vehiclesByBranch.values()).flat(),
+    [vehiclesByBranch],
+  );
   const [sideBarSelection, setSideBarSelection] =
     useState<SelectedVehicle | null>(null);
   const [branchPickerSelection, setBranchPickerSelection] =
@@ -293,7 +308,7 @@ export const LadderPage = ({
           onClick={close}
         >
           <SearchBar
-            vehicles={vehicles}
+            vehicles={ladderVehicles}
             query={searchQuery}
             onSearchMatch={onSearchMatch}
             onSearchCleared={onSearchCleared}
@@ -302,7 +317,7 @@ export const LadderPage = ({
           <Ladders
             ref={laddersRef}
             routeId={routeId}
-            vehicles={vehicles}
+            vehiclesByBranch={vehiclesByBranch}
             setSideBarSelection={openSideBarFromLadder}
             setBranchPickerSelection={setBranchPickerSelection}
             sideBarSelection={sideBarSelection}

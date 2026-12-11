@@ -244,23 +244,12 @@ const matchingLadderRungsForVehicle = (
   );
 };
 
-export const Ladders = ({
-  routeId,
-  sideBarSelection,
-  setSideBarSelection,
-  setBranchPickerSelection,
-  vehicles,
-  ref,
-}: {
-  routeId: KnownRouteId;
-  sideBarSelection: SelectedVehicle | null;
-  setSideBarSelection: (selection: SelectedVehicle | null) => void;
-  setBranchPickerSelection: (selection: BranchPickerSelection) => void;
-  vehicles: Vehicle[];
-  ref?: Ref<HTMLDivElement>;
-}): ReactElement => {
+export const groupVehiclesByBranch = (
+  vehicles: Vehicle[],
+  routeId: RouteId,
+): Map<LadderConfig, Vehicle[]> => {
   const ladderRungsForRoute = LadderRungs[routeId];
-  const vehiclesByBranch = vehicles.reduce(
+  return vehicles.reduce(
     (accumulator, vehicle) => {
       const matchingLadderRungs = matchingLadderRungsForVehicle(
         vehicle,
@@ -279,6 +268,24 @@ export const Ladders = ({
       ladderRungsForRoute.map((ladderRungs) => [ladderRungs, []]),
     ),
   );
+};
+
+export const Ladders = ({
+  routeId,
+  sideBarSelection,
+  setSideBarSelection,
+  setBranchPickerSelection,
+  vehiclesByBranch,
+  ref,
+}: {
+  routeId: RouteId;
+  sideBarSelection: SelectedVehicle | null;
+  setSideBarSelection: (selection: SelectedVehicle | null) => void;
+  setBranchPickerSelection: (selection: BranchPickerSelection) => void;
+  vehiclesByBranch: Map<LadderConfig, Vehicle[]>;
+  ref?: Ref<HTMLDivElement>;
+}): ReactElement => {
+  const vehicles = Array.from(vehiclesByBranch.values()).flat();
 
   const onVehicleSelection = (
     selection: VehicleSelection,

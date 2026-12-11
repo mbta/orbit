@@ -22,6 +22,7 @@ const searchableValuesForCar = (car: CarId, routeId: RouteId): Set<string> => {
   return values;
 };
 
+// Expects only vehicles that are placed on a ladder
 const findVehicleMatch = (
   vehicles: Vehicle[],
   search: string,
