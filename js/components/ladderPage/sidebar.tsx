@@ -183,7 +183,7 @@ const Consist = ({
           >
             <span
               aria-hidden="true"
-              className="h-4 w-4 shrink-0 light:bg-button-tertiary-text-light dark:bg-button-tertiary-text-dark [mask-image:url('/images/network.svg')] [-webkit-mask-image:url('/images/network.svg')] [mask-position:center] [-webkit-mask-position:center] [mask-repeat:no-repeat] [-webkit-mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-size:contain]"
+              className="h-4 w-4 shrink-0 light:bg-button-tertiary-text-light dark:bg-button-tertiary-text-dark mask-[url('/images/network.svg')] [-webkit-mask-image:url('/images/network.svg')] mask-center [-webkit-mask-position:center] mask-no-repeat [-webkit-mask-repeat:no-repeat] mask-contain [-webkit-mask-size:contain]"
             />
             <span className="light:text-button-tertiary-text-light dark:text-button-tertiary-text-dark text-xs font-bold">
               See Cars&rsquo; History
@@ -366,7 +366,7 @@ const Late = ({
         <div className="mt-0.5 pr-1.5">
           <span
             aria-hidden="true"
-            className="block h-3 w-3 shrink-0 translate-y-0.5 bg-error-state-warning-dark [mask-image:url('/images/warning-triangle.svg')] [-webkit-mask-image:url('/images/warning-triangle.svg')] [mask-position:center] [-webkit-mask-position:center] [mask-repeat:no-repeat] [-webkit-mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-size:contain]"
+            className="block h-3 w-3 shrink-0 translate-y-0.5 bg-error-state-warning-dark mask-[url('/images/warning-triangle.svg')] [-webkit-mask-image:url('/images/warning-triangle.svg')] mask-center [-webkit-mask-position:center] mask-no-repeat [-webkit-mask-repeat:no-repeat] mask-contain [-webkit-mask-size:contain]"
           />
         </div>
         <div className="flex-1">

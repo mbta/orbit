@@ -1,10 +1,54 @@
-@import "rail-tech-ui/dist/css/variables.base.css";
-@import "rail-tech-ui/dist/css/variables.light.css";
-@import "rail-tech-ui/dist/css/variables.dark.css";
-@import "rail-tech-ui/dist/css/variables.ops.css";
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "tailwindcss";
+@import "rail-tech-ui/dist/css/theme.css";
+
+@source "../node_modules/rail-tech-ui/dist/src";
+
+@plugin "@tailwindcss/forms";
+@plugin "../js/tailwind/branchColor.ts";
+@plugin "../js/tailwind/heroicons.ts";
+
+/* Orbit uses the theme selected on <html> and defaults to dark. */
+@custom-variant light (&:where(html.light *));
+@custom-variant dark (&:where(html.dark *, html:not(.light):not(.dark) *));
+/* Preserve submit loading styles in Phoenix CoreComponents. */
+@custom-variant phx-submit-loading (&.phx-submit-loading, .phx-submit-loading &);
+
+@theme {
+  --color-blue: #003da5;
+  --color-green: #145a06;
+  --color-gray-200: #e8e8e8;
+  --color-gray-300: #929292;
+  --color-gray-400: #494f5c;
+  --color-gray-500: #1c1e23;
+  --color-red-200: #ff4531;
+  --z-index-object: 2000;
+  --z-index-header: 2500;
+  --z-index-modal-backdrop: 3000;
+  --z-index-modal-content: 3001;
+  --spacing-header: 49px;
+}
+
+@theme inline {
+  --color-glides-branch: rgb(var(--color-branch));
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 /* This file is for your main application CSS */
 .app-wrapper {
