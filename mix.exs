@@ -52,7 +52,7 @@ defmodule Orbit.MixProject do
       # used by ex_aws to parse AWS CLI settings/credentials
       {:configparser_ex, "== 5.0.1", only: :dev},
       # Needed by laboratory for prod build
-      {:cowboy, "== 2.21.0"},
+      {:cowboy, "== 2.22.0"},
       {:credo, "1.7.19", only: [:dev, :test], runtime: false},
       {:csv, "3.2.2"},
       {:dialyxir, "== 1.4.9", only: [:dev, :test], runtime: false},
@@ -87,12 +87,12 @@ defmodule Orbit.MixProject do
       # meck 1.x fixes it and stays API-compatible for mock's usage; override the pin.
       {:meck, "1.2.0", only: :test, override: true},
       {:oban, "== 2.24.2"},
-      {:phoenix, "== 1.8.17"},
-      {:phoenix_ecto, "4.7.0"},
+      {:phoenix, "== 1.8.18"},
+      {:phoenix_ecto, "== 4.7.1"},
       {:phoenix_html, "== 4.4.0"},
       {:phoenix_live_dashboard, "== 0.9.1"},
       {:phoenix_live_reload, "1.7.0", only: :dev},
-      {:phoenix_live_view, "== 1.2.15"},
+      {:phoenix_live_view, "== 1.2.16"},
       {:postgrex, "== 0.23.0"},
       {:req, "== 0.7.5"},
       {:sentry, "== 14.1.0"},
