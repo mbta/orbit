@@ -45,9 +45,7 @@ To see code coverage, run `mix test --cover` or `npm run test:jest -- --coverage
 
 Orbit's Tailwind configuration is in `css/app.css`. It imports the
 rail-tech-ui theme and scans its bundled components. Orbit-specific branch
-color and Heroicons plugins are in `js/tailwind/`. The old
-`tailwind.config.ts` is retained for reference and is not loaded by the CSS
-build.
+color and Heroicons plugins are in `js/tailwind/`.
 
 ## Docker
 
