@@ -248,7 +248,7 @@ export const groupVehiclesByBranch = (
   vehicles: Vehicle[],
   routeId: RouteId,
 ): Map<LadderConfig, Vehicle[]> => {
-  const ladderRungsForRoute = LadderRungs[routeId];
+  const ladderRungsForRoute = LadderRungs[(routeId as KnownRouteId)];
   return vehicles.reduce(
     (accumulator, vehicle) => {
       const matchingLadderRungs = matchingLadderRungsForVehicle(
