@@ -1,6 +1,11 @@
-@import "tailwindcss";
+/* Docker builds omit .gitignore, so tailwind automatic detection would scan deps/. */
+@import "tailwindcss" source(none);
 @import "rail-tech-ui/dist/css/theme.css";
 
+/* content to scan for Tailwind classes */
+@source "../js/**/*.{js,ts,tsx}";
+@source "../lib/orbit_web.ex";
+@source "../lib/orbit_web/**/*.*ex";
 @source "../node_modules/rail-tech-ui/dist/src";
 
 @plugin "@tailwindcss/forms";
