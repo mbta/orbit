@@ -4,8 +4,8 @@
 @source "../node_modules/rail-tech-ui/dist/src";
 
 @plugin "@tailwindcss/forms";
-@plugin "../js/tailwind/branchColor.ts";
-@plugin "../js/tailwind/heroicons.ts";
+@plugin "../js/tailwind/branchColor.mts";
+@plugin "../js/tailwind/heroicons.mts";
 
 /* Orbit uses the theme selected on <html> and defaults to dark. */
 @custom-variant light (&:where(html.light *));
