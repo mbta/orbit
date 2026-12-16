@@ -20,7 +20,7 @@ export const Modal = ({
       renderBackdrop={(props) => (
         <div
           {...props}
-          className="fixed inset-0 z-modal-backdrop w-full h-full bg-black/[0.48]"
+          className="fixed inset-0 z-modal-backdrop w-full h-full bg-black/48"
         />
       )}
     >

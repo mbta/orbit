@@ -3,7 +3,7 @@
     "prettier-plugin-tailwindcss",
     "@ianvs/prettier-plugin-sort-imports"
   ],
-  "tailwindConfig": "tailwind.config.ts",
+  "tailwindStylesheet": "css/app.css",
   "tailwindFunctions": ["className"],
   "importOrder": ["^js/(.*)$"],
   "experimentalTernaries": true

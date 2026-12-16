@@ -160,7 +160,7 @@ const SignatureHint = ({
     title = `expected "${badge}", got "${signatureText}"`;
   } else {
     hintText = "";
-    hintClass = "leading-[0]";
+    hintClass = "leading-0";
   }
 
   return (

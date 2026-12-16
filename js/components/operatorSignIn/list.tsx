@@ -19,7 +19,7 @@ export const List = ({ line }: { line: HeavyRailLine }): ReactElement => {
   }
 
   return (
-    <table className="break-words text-[14px]">
+    <table className="wrap-break-word text-[14px]">
       <colgroup>
         <col className="w-1/3" />
         <col className="w-1/5" />
@@ -49,7 +49,7 @@ export const List = ({ line }: { line: HeavyRailLine }): ReactElement => {
                 .replace(/ /g, "")}
             </td>
             <td
-              className={`fs-mask ${tdClassName} break-words [hyphenate-character:'']`}
+              className={`fs-mask ${tdClassName} wrap-break-word [hyphenate-character:'']`}
             >
               {si.signed_in_by.replace(
                 /@/g,
