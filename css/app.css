@@ -6,7 +6,7 @@
 @source "../js/**/*.{js,ts,tsx}";
 @source "../lib/orbit_web.ex";
 @source "../lib/orbit_web/**/*.*ex";
-@source "../node_modules/rail-tech-ui/dist/src";
+@source "../node_modules/rail-tech-ui/dist/src/**/*.{js,ts,tsx}";
 
 @plugin "@tailwindcss/forms";
 @plugin "../js/tailwind/branchColor.mts";
@@ -52,6 +52,13 @@
   ::backdrop,
   ::file-selector-button {
     border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind v4 buttons use the default cursor. Keep the v3 pointer instead */
+  /* https://tailwindcss.com/docs/upgrade-guide#buttons-use-the-default-cursor */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
