@@ -617,12 +617,21 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
   ],
 };
 
-export const DirectionalStopIds = new Map([
-  ["Alewife-01", 1],
-  ["Alewife-02", 0],
-  ["Braintree-01", 1],
-  ["Braintree-02", 0],
-]);
+export const DirectionalStopIds: Record<KnownRouteId, Map<string, number>> = {
+  Red: new Map([
+    ["Alewife-01", 1],
+    ["Alewife-02", 0],
+    ["Braintree-01", 1],
+    ["Braintree-02", 0],
+  ]),
+  Orange: new Map([
+    ["Forest Hills-01", 1],
+    ["Forest Hills-02", 0],
+    ["Oak Grove-01", 1],
+    ["Oak Grove-02", 0],
+  ]),
+  Blue: new Map(),
+};
 
 export const stationSidebarNames = new Map([
   ["JFK/ UMASS ASH", "JFK"],

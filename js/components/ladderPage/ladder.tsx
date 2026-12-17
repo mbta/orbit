@@ -161,7 +161,7 @@ const directionIdFromVehicle = (vehicle: Vehicle): DirectionId | null => {
       stopId !== null &&
       vehicle.vehiclePosition.stopStatus === StopStatus.StoppedAt
     ) ?
-      DirectionalStopIds.get(stopId)
+      DirectionalStopIds[vehicle.vehiclePosition.routeId as KnownRouteId]?.get(stopId)
     : null;
   return fixedDirectionForStop ?? vehicle.vehiclePosition.directionId;
 };
