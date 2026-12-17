@@ -343,65 +343,67 @@ export const Ladders = ({
       ref={ref}
       data-testid="ladders-scroll-container"
       className={className([
-        "relative flex z-0 w-full h-full overflow-x-auto",
-        sideBarSelection !== null ?
-          "justify-start pl-80 scroll-pl-80 min-[2000px]:justify-center min-[2000px]:pl-0 min-[2000px]:scroll-pl-0"
-        : routeId === "Red" ? "justify-start min-[1485px]:justify-center"
-        : "justify-start min-[384px]:justify-center",
+        "relative w-full h-full overflow-x-auto",
+        "md:px-80 md:scroll-px-80",
       ])}
     >
-      {Array.from(vehiclesByBranch.entries()).map(
-        ([ladderRungs, branchVehicles], index) => {
-          const branch: BranchPickerSelection = index;
+      <div className="relative flex z-0 min-w-full w-fit h-full justify-center">
+        {Array.from(vehiclesByBranch.entries()).map(
+          ([ladderRungs, branchVehicles], index) => {
+            const branch: BranchPickerSelection = index;
 
-          const interLadderStationIds =
-            ROUTE_DEFAULTS[routeId]?.interLadderStationIds ?? [];
+            const interLadderStationIds =
+              ROUTE_DEFAULTS[routeId]?.interLadderStationIds ?? [];
 
-          return (
-            <div
-              key={index}
-              data-branch={branch}
-              data-testid={`ladder-branch-${branch}`}
-              className="h-full mx-40 mt-28"
-            >
-              <Ladder
-                trainsClickable
-                zoom={47}
-                labelMode="lead"
-                trainLocs={branchVehicles.map(vehicleToTrainLoc)}
-                stationSelection={null}
-                // rail-tech-ui also scrolls the pill vertically, so only do that
-                // for searches, not when clicking a pill
-                scrollToConsist={
-                  sideBarSelection?.searchedCar !== undefined ? selected : null
-                }
-                onVehicleSelection={(selection) => {
-                  onVehicleSelection(selection, branch);
-                }}
-                setStationSelection={() => undefined}
-                eastToWestStations={ladderRungs.map(toLadderStation)}
-                letterFn={(
-                  routeId: RouteId,
-                  routePatternId?: RoutePatternId,
-                ) => {
-                  return getRoutePatternConfig(routeId, routePatternId).letter;
-                }}
-                routeColorFn={(
-                  routeId: RouteId,
-                  routePatternId?: RoutePatternId,
-                ) => {
-                  return getRoutePatternConfig(routeId, routePatternId).color;
-                }}
-                labelRemap={(car: CarId) => remapLabel(car, routeId)}
-                getInitialPredictionsDirection={() => 0}
-                highlight={selected}
-                interLadderStationIds={interLadderStationIds}
-                trainHeightOptions={{ clampOffsets: false }}
-              />
-            </div>
-          );
-        },
-      )}
+            return (
+              <div
+                key={index}
+                data-branch={branch}
+                data-testid={`ladder-branch-${branch}`}
+                className="h-full mx-40 mt-28"
+              >
+                <Ladder
+                  trainsClickable
+                  zoom={47}
+                  labelMode="lead"
+                  trainLocs={branchVehicles.map(vehicleToTrainLoc)}
+                  stationSelection={null}
+                  // rail-tech-ui also scrolls the pill vertically, so only do that
+                  // for searches, not when clicking a pill
+                  scrollToConsist={
+                    sideBarSelection?.searchedCar !== undefined ?
+                      selected
+                    : null
+                  }
+                  onVehicleSelection={(selection) => {
+                    onVehicleSelection(selection, branch);
+                  }}
+                  setStationSelection={() => undefined}
+                  eastToWestStations={ladderRungs.map(toLadderStation)}
+                  letterFn={(
+                    routeId: RouteId,
+                    routePatternId?: RoutePatternId,
+                  ) => {
+                    return getRoutePatternConfig(routeId, routePatternId)
+                      .letter;
+                  }}
+                  routeColorFn={(
+                    routeId: RouteId,
+                    routePatternId?: RoutePatternId,
+                  ) => {
+                    return getRoutePatternConfig(routeId, routePatternId).color;
+                  }}
+                  labelRemap={(car: CarId) => remapLabel(car, routeId)}
+                  getInitialPredictionsDirection={() => 0}
+                  highlight={selected}
+                  interLadderStationIds={interLadderStationIds}
+                  trainHeightOptions={{ clampOffsets: false }}
+                />
+              </div>
+            );
+          },
+        )}
+      </div>
     </div>
   );
 };
