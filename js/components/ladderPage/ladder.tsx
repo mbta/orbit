@@ -343,7 +343,7 @@ export const Ladders = ({
       ref={ref}
       data-testid="ladders-scroll-container"
       className={className([
-        "relative w-full h-full overflow-x-auto",
+        "relative w-full h-full overflow-x-auto snap-x snap-proximity",
         "md:px-80 md:scroll-px-80",
       ])}
     >
@@ -360,7 +360,7 @@ export const Ladders = ({
                 key={index}
                 data-branch={branch}
                 data-testid={`ladder-branch-${branch}`}
-                className="h-full mx-40 mt-28"
+                className="h-full mx-40 mt-28 snap-center snap-always"
               >
                 <Ladder
                   trainsClickable
