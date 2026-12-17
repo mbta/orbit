@@ -347,7 +347,7 @@ export const Ladders = ({
         "md:px-80 md:scroll-px-80",
       ])}
     >
-      <div className="relative flex z-0 min-w-full w-fit h-full justify-center">
+      <div className="relative flex z-0 min-w-full w-fit min-h-full h-fit justify-center">
         {Array.from(vehiclesByBranch.entries()).map(
           ([ladderRungs, branchVehicles], index) => {
             const branch: BranchPickerSelection = index;
@@ -360,7 +360,7 @@ export const Ladders = ({
                 key={index}
                 data-branch={branch}
                 data-testid={`ladder-branch-${branch}`}
-                className="h-full mx-40 mt-28 snap-center snap-always"
+                className="min-h-fit self-stretch mx-40 mt-28 snap-center snap-always border border-white"
               >
                 <Ladder
                   trainsClickable
