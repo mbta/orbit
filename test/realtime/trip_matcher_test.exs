@@ -705,6 +705,7 @@ defmodule Realtime.TripMatcherTest do
                      past: []
                    },
                    position: %VehiclePosition{
+                     route_id: :red,
                      vehicle_id: "VEHICLE_APPROACHING_DAVIS",
                      current_status: :IN_TRANSIT_TO,
                      station_id: "place-davis",
@@ -724,6 +725,7 @@ defmodule Realtime.TripMatcherTest do
                      past: []
                    },
                    position: %VehiclePosition{
+                     route_id: :red,
                      vehicle_id: "VEHICLE_APPROACHING_SHAWMUT",
                      current_status: :IN_TRANSIT_TO,
                      station_id: "place-smmnl",
@@ -743,6 +745,7 @@ defmodule Realtime.TripMatcherTest do
                      past: []
                    },
                    position: %VehiclePosition{
+                     route_id: :red,
                      vehicle_id: "VEHICLE_APPROACHING_QUINCY_ADAMS",
                      current_status: :IN_TRANSIT_TO,
                      station_id: "place-qamnl",
@@ -762,7 +765,8 @@ defmodule Realtime.TripMatcherTest do
                      past: []
                    },
                    position: %VehiclePosition{
-                     vehicle_id: "VEHICLE_APPROACHING_QUINCY_ADAMS",
+                     route_id: :red,
+                     vehicle_id: "VEHICLE_APPROACHING_BRAINTREE",
                      current_status: :IN_TRANSIT_TO,
                      station_id: "place-brntn",
                      direction: 1
@@ -780,7 +784,10 @@ defmodule Realtime.TripMatcherTest do
                      next: [],
                      past: []
                    },
-                   position: %VehiclePosition{vehicle_id: "VEHICLE_OVER_45_NO_STATION"}
+                   position: %VehiclePosition{
+                     route_id: :red,
+                     vehicle_id: "VEHICLE_OVER_45_NO_STATION"
+                   }
                  ),
                  build(:vehicle,
                    ocs_trips: %{
@@ -794,6 +801,7 @@ defmodule Realtime.TripMatcherTest do
                      past: []
                    },
                    position: %VehiclePosition{
+                     route_id: :red,
                      vehicle_id: "VEHICLE_OVER_45",
                      station_id: "place-jfk"
                    }
@@ -809,7 +817,10 @@ defmodule Realtime.TripMatcherTest do
                      next: [],
                      past: []
                    },
-                   position: %VehiclePosition{vehicle_id: "VEHICLE_UNDER_45"}
+                   position: %VehiclePosition{
+                     route_id: :red,
+                     vehicle_id: "VEHICLE_UNDER_45"
+                   }
                  )
                ])
     end

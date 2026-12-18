@@ -7,9 +7,16 @@ defmodule Realtime.VehicleEventDetector do
 
   def terminals do
     [
+      # Red Line terminals
       {"place-alfcl", 0},
       {"place-asmnl", 1},
-      {"place-brntn", 1}
+      {"place-brntn", 1},
+      # Orange Line terminals
+      {"place-ogmnl", 0},
+      {"place-forhl", 1},
+      # Blue Line terminals
+      {"place-wondl", 0},
+      {"place-bomnl", 1}
     ]
   end
 

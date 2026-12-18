@@ -284,6 +284,7 @@ defmodule Realtime.Data.Stations do
   @type segment :: :red_alewife | :red_braintree | :red_ashmont
   defp station_segment_and_ordinal(station_id) do
     case station_id do
+      # Red Line
       "place-alfcl" -> {:red_alewife, 0}
       "place-davis" -> {:red_alewife, 1}
       "place-portr" -> {:red_alewife, 2}
@@ -306,6 +307,40 @@ defmodule Realtime.Data.Stations do
       "place-qnctr" -> {:red_braintree, 2}
       "place-qamnl" -> {:red_braintree, 3}
       "place-brntn" -> {:red_braintree, 4}
+      # Orange Line
+      "place-ogmnl" -> {:orange, 0}
+      "place-mlmnl" -> {:orange, 1}
+      "place-welln" -> {:orange, 2}
+      "place-astao" -> {:orange, 3}
+      "place-sull" -> {:orange, 4}
+      "place-ccmnl" -> {:orange, 5}
+      "place-north" -> {:orange, 6}
+      "place-haecl" -> {:orange, 7}
+      "place-state" -> {:orange, 8}
+      "place-dwnxg" -> {:orange, 9}
+      "place-chncl" -> {:orange, 10}
+      "place-tumnl" -> {:orange, 11}
+      "place-bbsta" -> {:orange, 12}
+      "place-masta" -> {:orange, 13}
+      "place-rugg" -> {:orange, 14}
+      "place-rcmnl" -> {:orange, 15}
+      "place-jaksn" -> {:orange, 16}
+      "place-sbmnl" -> {:orange, 17}
+      "place-grnst" -> {:orange, 18}
+      "place-forhl" -> {:orange, 19}
+      # Blue Line
+      "place-wondl" -> {:blue, 0}
+      "place-rbmnl" -> {:blue, 1}
+      "place-bmmnl" -> {:blue, 2}
+      "place-sdmnl" -> {:blue, 3}
+      "place-orhte" -> {:blue, 4}
+      "place-wimnl" -> {:blue, 5}
+      "place-aport" -> {:blue, 6}
+      "place-mvbcl" -> {:blue, 7}
+      "place-aqucl" -> {:blue, 8}
+      "place-state" -> {:blue, 9}
+      "place-gover" -> {:blue, 10}
+      "place-bomnl" -> {:blue, 11}
       _ -> nil
     end
   end

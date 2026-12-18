@@ -139,14 +139,42 @@ defmodule Realtime.TripMatcher do
 
   @spec mid_trip?(Vehicle.t()) :: boolean()
   def mid_trip?(%Vehicle{position: pos}) do
-    near_terminal? = pos.station_id in ["place-alfcl", "place-asmnl", "place-brntn"]
+    route_id = pos.route_id
+
+    near_terminal? =
+      case route_id do
+        :red -> pos.station_id in ["place-alfcl", "place-asmnl", "place-brntn"]
+        :orange -> pos.station_id in ["place-ogmnl", "place-forhl"]
+        :blue -> pos.station_id in ["place-wondl", "place-bomnl"]
+        _ -> false
+      end
 
     approaching_first_stop? =
-      case {pos.station_id, pos.direction} do
-        {"place-davis", 0} -> true
-        {"place-smmnl", 1} -> true
-        {"place-qamnl", 1} -> true
-        _ -> false
+      case route_id do
+        :red ->
+          case {pos.station_id, pos.direction} do
+            {"place-davis", 0} -> true
+            {"place-smmnl", 1} -> true
+            {"place-qamnl", 1} -> true
+            _ -> false
+          end
+
+        :orange ->
+          case {pos.station_id, pos.direction} do
+            {"place-mlmnl", 0} -> true
+            {"place-grnst", 1} -> true
+            _ -> false
+          end
+
+        :blue ->
+          case {pos.station_id, pos.direction} do
+            {"place-rbmnl", 0} -> true
+            {"place-gover", 1} -> true
+            _ -> false
+          end
+
+        _ ->
+          false
       end
 
     # checking that the vehicle is likely mid-trip down the line
