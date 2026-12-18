@@ -146,7 +146,7 @@ const Consist = ({
   const { consist, processedConsist, leadCarIndex } =
     processVehicleConsist(vehicle);
   const ocsHost = getMetaContent("ocsHost");
-  const routeUpperCase = vehicle.tripUpdate?.routeId.toUpperCase() ?? "";
+  const routeUpperCase = vehicle.vehiclePosition.routeId.toUpperCase();
 
   return (
     <section className="mt-3 mx-2 flex flex-col rounded-lg overflow-hidden border light:border-card-border-light dark:border-card-border-dark">
