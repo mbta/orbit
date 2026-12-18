@@ -128,8 +128,7 @@ defmodule Realtime.Data.Stations do
   @spec next_stations(String.t() | nil, integer()) :: [String.t()]
   def next_stations(station_id, direction) do
     case {station_id, direction} do
-      # Southbound
-
+      # Red Line Southbound
       {"place-alfcl", 0} -> ["place-davis"]
       {"place-davis", 0} -> ["place-portr"]
       {"place-portr", 0} -> ["place-harsq"]
@@ -152,7 +151,7 @@ defmodule Realtime.Data.Stations do
       {"place-qnctr", 0} -> ["place-qamnl"]
       {"place-qamnl", 0} -> ["place-brntn"]
       {"place-brntn", 0} -> []
-      # Northbound
+      # Red Line Northbound
       {"place-alfcl", 1} -> []
       {"place-davis", 1} -> ["place-alfcl"]
       {"place-portr", 1} -> ["place-davis"]
@@ -175,6 +174,74 @@ defmodule Realtime.Data.Stations do
       {"place-qnctr", 1} -> ["place-qamnl"]
       {"place-qamnl", 1} -> ["place-brntn"]
       {"place-brntn", 1} -> ["place-qamnl"]
+      # Orange Line Southbound
+      {"place-ogmnl", 0} -> ["place-mlmnl"]
+      {"place-mlmnl", 0} -> ["place-welln"]
+      {"place-welln", 0} -> ["place-astao"]
+      {"place-astao", 0} -> ["place-sull"]
+      {"place-sull", 0} -> ["place-ccmnl"]
+      {"place-ccmnl", 0} -> ["place-north"]
+      {"place-north", 0} -> ["place-haecl"]
+      {"place-haecl", 0} -> ["place-state"]
+      {"place-state", 0} -> ["place-dwnxg"]
+      {"place-dwnxg", 0} -> ["place-chncl"]
+      {"place-chncl", 0} -> ["place-tumnl"]
+      {"place-tumnl", 0} -> ["place-bbsta"]
+      {"place-bbsta", 0} -> ["place-masta"]
+      {"place-masta", 0} -> ["place-rugg"]
+      {"place-rugg", 0} -> ["place-rcmnl"]
+      {"place-rcmnl", 0} -> ["place-jaksn"]
+      {"place-jaksn", 0} -> ["place-sbmnl"]
+      {"place-sbmnl", 0} -> ["place-grnst"]
+      {"place-grnst", 0} -> ["place-forhl"]
+      {"place-forhl", 0} -> []
+      # Orange Line Northbound
+      {"place-ogmnl", 1} -> []
+      {"place-mlmnl", 1} -> ["place-ogmnl"]
+      {"place-welln", 1} -> ["place-mlmnl"]
+      {"place-astao", 1} -> ["place-welln"]
+      {"place-sull", 1} -> ["place-astao"]
+      {"place-ccmnl", 1} -> ["place-sull"]
+      {"place-north", 1} -> ["place-ccmnl"]
+      {"place-haecl", 1} -> ["place-north"]
+      {"place-state", 1} -> ["place-haecl"]
+      {"place-dwnxg", 1} -> ["place-state"]
+      {"place-chncl", 1} -> ["place-dwnxg"]
+      {"place-tumnl", 1} -> ["place-chncl"]
+      {"place-bbsta", 1} -> ["place-tumnl"]
+      {"place-masta", 1} -> ["place-bbsta"]
+      {"place-rugg", 1} -> ["place-masta"]
+      {"place-rcmnl", 1} -> ["place-rugg"]
+      {"place-jaksn", 1} -> ["place-rcmnl"]
+      {"place-sbmnl", 1} -> ["place-jaksn"]
+      {"place-grnst", 1} -> ["place-sbmnl"]
+      {"place-forhl", 1} -> ["place-grnst"]
+      # Blue Line Southbound
+      {"place-wondl", 0} -> ["place-rbmnl"]
+      {"place-rbmnl", 0} -> ["place-bmmnl"]
+      {"place-bmmnl", 0} -> ["place-sdmnl"]
+      {"place-sdmnl", 0} -> ["place-orhte"]
+      {"place-orhte", 0} -> ["place-wimnl"]
+      {"place-wimnl", 0} -> ["place-aport"]
+      {"place-aport", 0} -> ["place-mvbcl"]
+      {"place-mvbcl", 0} -> ["place-aqucl"]
+      {"place-aqucl", 0} -> ["place-state"]
+      {"place-state", 0} -> ["place-gover"]
+      {"place-gover", 0} -> ["place-bomnl"]
+      {"place-bomnl", 0} -> []
+      # Blue Line Northbound
+      {"place-wondl", 0} -> []
+      {"place-rbmnl", 0} -> ["place-wondl"]
+      {"place-bmmnl", 0} -> ["place-rbmnl"]
+      {"place-sdmnl", 0} -> ["place-bmmnl"]
+      {"place-orhte", 0} -> ["place-sdmnl"]
+      {"place-wimnl", 0} -> ["place-orhte"]
+      {"place-aport", 0} -> ["place-wimnl"]
+      {"place-mvbcl", 0} -> ["place-aport"]
+      {"place-aqucl", 0} -> ["place-mvbcl"]
+      {"place-state", 0} -> ["place-aqucl"]
+      {"place-gover", 0} -> ["place-state"]
+      {"place-bomnl", 0} -> ["place-gover"]
       _ -> []
     end
   end
@@ -217,6 +284,7 @@ defmodule Realtime.Data.Stations do
   @type segment :: :red_alewife | :red_braintree | :red_ashmont
   defp station_segment_and_ordinal(station_id) do
     case station_id do
+      # Red Line
       "place-alfcl" -> {:red_alewife, 0}
       "place-davis" -> {:red_alewife, 1}
       "place-portr" -> {:red_alewife, 2}
@@ -239,6 +307,40 @@ defmodule Realtime.Data.Stations do
       "place-qnctr" -> {:red_braintree, 2}
       "place-qamnl" -> {:red_braintree, 3}
       "place-brntn" -> {:red_braintree, 4}
+      # Orange Line
+      "place-ogmnl" -> {:orange, 0}
+      "place-mlmnl" -> {:orange, 1}
+      "place-welln" -> {:orange, 2}
+      "place-astao" -> {:orange, 3}
+      "place-sull" -> {:orange, 4}
+      "place-ccmnl" -> {:orange, 5}
+      "place-north" -> {:orange, 6}
+      "place-haecl" -> {:orange, 7}
+      "place-state" -> {:orange, 8}
+      "place-dwnxg" -> {:orange, 9}
+      "place-chncl" -> {:orange, 10}
+      "place-tumnl" -> {:orange, 11}
+      "place-bbsta" -> {:orange, 12}
+      "place-masta" -> {:orange, 13}
+      "place-rugg" -> {:orange, 14}
+      "place-rcmnl" -> {:orange, 15}
+      "place-jaksn" -> {:orange, 16}
+      "place-sbmnl" -> {:orange, 17}
+      "place-grnst" -> {:orange, 18}
+      "place-forhl" -> {:orange, 19}
+      # Blue Line
+      "place-wondl" -> {:blue, 0}
+      "place-rbmnl" -> {:blue, 1}
+      "place-bmmnl" -> {:blue, 2}
+      "place-sdmnl" -> {:blue, 3}
+      "place-orhte" -> {:blue, 4}
+      "place-wimnl" -> {:blue, 5}
+      "place-aport" -> {:blue, 6}
+      "place-mvbcl" -> {:blue, 7}
+      "place-aqucl" -> {:blue, 8}
+      "place-state" -> {:blue, 9}
+      "place-gover" -> {:blue, 10}
+      "place-bomnl" -> {:blue, 11}
       _ -> nil
     end
   end
