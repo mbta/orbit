@@ -83,14 +83,14 @@ defmodule Orbit.MixProject do
       # (deprecated `catch` expression, escalated by meck's warnings_as_errors).
       # meck 1.x fixes it and stays API-compatible for mock's usage; override the pin.
       {:meck, "1.2.0", only: :test, override: true},
-      {:oban, "== 2.24.2"},
-      {:phoenix, "== 1.8.18"},
+      {:oban, "== 2.24.3"},
+      {:phoenix, "== 1.8.19"},
       {:phoenix_ecto, "== 4.7.1"},
       {:phoenix_html, "== 4.4.0"},
       {:phoenix_live_dashboard, "== 0.9.1"},
       {:phoenix_live_reload, "1.7.0", only: :dev},
-      {:phoenix_live_view, "== 1.2.16"},
-      {:postgrex, "== 0.23.0"},
+      {:phoenix_live_view, "== 1.2.18"},
+      {:postgrex, "== 0.23.1"},
       {:req, "== 0.7.5"},
       {:sentry, "== 14.2.0"},
       {:ssl_verify_fun, "== 1.1.9"},
