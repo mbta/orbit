@@ -43,7 +43,7 @@ defmodule Orbit.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:bandit, "== 1.15.0"},
+      {:bandit, "== 1.16.0"},
       {:broadway_kinesis, github: "mbta/broadway_kinesis", tag: "0.2.0"},
       {:castore, "1.0.22"},
       # used by ex_aws to parse AWS CLI settings/credentials
