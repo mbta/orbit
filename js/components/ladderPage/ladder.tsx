@@ -1,5 +1,6 @@
 import {
   DirectionalStopIds,
+  isKnownRouteId,
   KnownRouteId,
   LadderConfig,
   LadderRungs,
@@ -159,9 +160,10 @@ const directionIdFromVehicle = (vehicle: Vehicle): DirectionId | null => {
   const fixedDirectionForStop =
     (
       stopId !== null &&
+      isKnownRouteId(vehicle.vehiclePosition.routeId) &&
       vehicle.vehiclePosition.stopStatus === StopStatus.StoppedAt
     ) ?
-      DirectionalStopIds[vehicle.vehiclePosition.routeId as KnownRouteId].get(stopId)
+      DirectionalStopIds[vehicle.vehiclePosition.routeId].get(stopId)
     : null;
   return fixedDirectionForStop ?? vehicle.vehiclePosition.directionId;
 };
