@@ -5,6 +5,7 @@ import {
 } from "../../data/stations";
 import { dateTimeFormat } from "../../dateTime";
 import { CarId } from "../../models/common";
+import { ocsRouteName } from "../../models/ocs";
 import { estimatedArrival } from "../../models/tripUpdate";
 import { lateForNext, latestOcsUpdatedAt, Vehicle } from "../../models/vehicle";
 import { StopStatus } from "../../models/vehiclePosition";
@@ -146,6 +147,7 @@ const Consist = ({
   const { consist, processedConsist, leadCarIndex } =
     processVehicleConsist(vehicle);
   const ocsHost = getMetaContent("ocsHost");
+  const routeName = ocsRouteName(vehicle.vehiclePosition.routeId);
 
   return (
     <section className="mt-3 mx-2 flex flex-col rounded-lg overflow-hidden border light:border-card-border-light dark:border-card-border-dark">
@@ -176,7 +178,7 @@ const Consist = ({
         </div>
         {ocsHost && (
           <a
-            href={`http://${ocsHost}/Train/sched_trip.php?train=${processedConsist[leadCarIndex]}`}
+            href={`http://${ocsHost}/Train/sched_trip.php?transitline=${routeName}%20LINE&train=${processedConsist[leadCarIndex]}`}
             target="_blank"
             className="hidden mt-1 mb-4 w-fit px-6 py-2 md:flex flex-row items-center justify-center gap-2 border light:bg-button-tertiary-background-light light:border-button-tertiary-border-light dark:bg-button-tertiary-background-dark dark:border-button-tertiary-border-dark mx-auto rounded-lg"
             rel="noreferrer"
