@@ -1,12 +1,14 @@
 defmodule Realtime.TripMatcherServerTest do
   use Orbit.DataCase
+  use Mimic
 
   alias Orbit.Vehicle
   alias Realtime.PollingServer
   alias Realtime.TripMatcherServer
-  import Mock
   import Orbit.Factory
   import Test.Support.Helpers
+
+  setup :set_mimic_global
 
   setup do
     {:ok, _} =
@@ -62,13 +64,17 @@ defmodule Realtime.TripMatcherServerTest do
     :ok
   end
 
-  test_with_mocks "retries EntitiesServer if it fails to connect the first time", [
-    {Orbit.Ocs.EntitiesServer, [:passthrough], []}
-  ] do
+  test "retries EntitiesServer if it fails to connect the first time" do
     reassign_env(:orbit, :subscribe_to_ocs?, true)
+
+    Orbit.Ocs.EntitiesServer
+    |> stub(:subscribe, fn pid -> call_original(Orbit.Ocs.EntitiesServer, :subscribe, [pid]) end)
+    |> expect(:subscribe, 2, fn pid ->
+      call_original(Orbit.Ocs.EntitiesServer, :subscribe, [pid])
+    end)
+
     {:ok, _} = start_supervised(Realtime.TripMatcherServer)
     Process.sleep(4000)
-    assert_called_at_least(Orbit.Ocs.EntitiesServer.subscribe(:_), 2)
   end
 
   test "subscribed client gets latest data on subscribing" do

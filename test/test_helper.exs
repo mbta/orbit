@@ -1,3 +1,10 @@
+Mimic.copy(Broadway)
+Mimic.copy(DateTime)
+Mimic.copy(Orbit.Ocs.EntitiesServer)
+Mimic.copy(Orbit.Ocs.MessageHandler)
+Mimic.copy(Realtime.TripMatcherServer)
+Mimic.copy(Util.Time)
+
 # capture_log hides all logs for passing tests (but not failing tests)
 ExUnit.start(capture_log: true)
 Ecto.Adapters.SQL.Sandbox.mode(Orbit.Repo, :manual)
