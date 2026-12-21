@@ -5,6 +5,7 @@ import {
 } from "../../data/stations";
 import { dateTimeFormat } from "../../dateTime";
 import { CarId } from "../../models/common";
+import { ocsRouteName } from "../../models/ocs";
 import { estimatedArrival } from "../../models/tripUpdate";
 import { lateForNext, latestOcsUpdatedAt, Vehicle } from "../../models/vehicle";
 import { StopStatus } from "../../models/vehiclePosition";
@@ -13,7 +14,6 @@ import { remapLabels, reorder } from "../../util/consist";
 import { className } from "../../util/dom";
 import { isFeatureEnabled } from "../../util/featureFlags";
 import { getMetaContent } from "../../util/metadata";
-import { ocsRouteName } from "../../util/ocs";
 import { TrainThemes } from "./trainTheme";
 import { DateTime } from "luxon";
 import { ReactElement, useState } from "react";

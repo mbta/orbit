@@ -1,6 +1,10 @@
 import { dateTimeFromISO } from "../dateTime";
+import { Vehicle } from "../models/vehicle";
 import { DateTime } from "luxon";
 import z from "zod";
+
+export const ocsRouteName = (vehicle: Vehicle): string =>
+  vehicle.vehiclePosition.routeId.toUpperCase();
 
 export const OCSTripData = z.object({
   uid: z.string(),
