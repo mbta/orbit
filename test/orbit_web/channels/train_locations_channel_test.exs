@@ -1,12 +1,14 @@
 defmodule OrbitWeb.TrainLocationsChannelTest do
   use OrbitWeb.ChannelCase
+  use Mimic
 
   import Orbit.Factory
-  import Mock
   alias Orbit.Authentication.User
   alias OrbitWeb.TrainLocationsChannel
   alias Realtime.PollingServer
   alias Realtime.TripMatcherServer
+
+  setup :set_mimic_global
 
   setup do
     s3_dir = Application.app_dir(:orbit, "priv/s3/polling-server-test")
@@ -91,9 +93,9 @@ defmodule OrbitWeb.TrainLocationsChannelTest do
       end
     end
 
-    test_with_mocks "rejects missing and invalid line filters without subscribing",
-                    %{socket: socket},
-                    [{TripMatcherServer, [:passthrough], []}] do
+    test "rejects missing and invalid line filters without subscribing", %{socket: socket} do
+      reject(&TripMatcherServer.subscribe/2)
+
       assert {:error, %{reason: "missing_line"}} =
                TrainLocationsChannel.join("vehicles", nil, socket)
 
@@ -106,8 +108,6 @@ defmodule OrbitWeb.TrainLocationsChannelTest do
         assert {:error, %{reason: ^reason}} =
                  subscribe_and_join(socket, TrainLocationsChannel, "vehicles", payload)
       end
-
-      assert_not_called(TripMatcherServer.subscribe(:_, :_))
     end
 
     test "channel sends auth_expired after token expires" do

@@ -77,12 +77,7 @@ defmodule Orbit.MixProject do
       {:laboratory, [github: "mbta/laboratory", ref: "2d9ed1cf4471c0001d2f97d483a219c58158e141"]},
       {:lcov_ex, "== 0.3.6", only: [:test], runtime: false},
       {:logster, "2.0.0-rc.5"},
-      {:mock, "0.3.9", only: :test},
-      # https://github.com/jjh42/mock/issues/153
-      # mock 0.3.9 still pins meck ~> 0.9.2, which fails to compile on OTP 29
-      # (deprecated `catch` expression, escalated by meck's warnings_as_errors).
-      # meck 1.x fixes it and stays API-compatible for mock's usage; override the pin.
-      {:meck, "1.2.0", only: :test, override: true},
+      {:mimic, "== 2.5.0", only: :test},
       {:oban, "== 2.24.3"},
       {:phoenix, "== 1.8.19"},
       {:phoenix_ecto, "== 4.7.1"},

@@ -1,7 +1,6 @@
 defmodule Orbit.Ocs.Stream.PipelineTest do
   use Orbit.DataCase
-
-  import Mock
+  use Mimic
 
   alias Orbit.KinesisStreamState
   alias Orbit.Ocs.MessageHandler
@@ -21,38 +20,32 @@ defmodule Orbit.Ocs.Stream.PipelineTest do
   @test_old_datetime_utc DateTime.from_iso8601("2025-07-01T20:48:00Z") |> elem(1)
   @test_stream_name "test-stream-name"
 
-  setup_with_mocks([
-    {Broadway, [],
-     [
-       start_link: fn _mod, _opts -> :ignore end,
-       producer_names: fn _broadway_name -> [self()] end
-     ]},
-    {MessageHandler, [],
-     [
-       handle_messages: fn _records, _datetime -> :ok end
-     ]},
-    {Util.Time, [:passthrough], [current_service_date: fn -> @test_service_date end]}
-  ]) do
+  setup do
+    Broadway
+    |> stub()
+    |> stub(:start_link, fn _mod, _opts -> :ignore end)
+    |> stub(:producer_names, fn _broadway_name -> [self()] end)
+
+    MessageHandler
+    |> stub()
+    |> stub(:handle_messages, fn _records, _datetime -> :ok end)
+
+    stub(Util.Time, :current_service_date, fn -> @test_service_date end)
+
     :ok
   end
 
   describe "start_link" do
     test "initializes producer to resume from current service date, if no sequence is stored" do
+      expect(Broadway, :start_link, fn Pipeline, opts ->
+        assert opts[:name] == :ocs_pipeline
+        {Producer, producer_opts} = opts[:producer][:module]
+        %{resume_position: resume_position} = producer_opts[:state]
+        assert resume_position == {:at_timestamp, @test_service_date_midnight}
+        :ignore
+      end)
+
       Pipeline.start_link(name: :ocs_pipeline, enable?: false)
-
-      assert_called(
-        Elixir.Broadway.start_link(
-          Pipeline,
-          :meck.is(fn opts ->
-            assert opts[:name] == :ocs_pipeline
-            {Producer, producer_opts} = opts[:producer][:module]
-            %{resume_position: resume_position} = producer_opts[:state]
-            assert resume_position == {:at_timestamp, @test_service_date_midnight}
-
-            true
-          end)
-        )
-      )
     end
 
     test "initializes producer with persisted resume position, if still relevant" do
@@ -64,19 +57,15 @@ defmodule Orbit.Ocs.Stream.PipelineTest do
       |> KinesisStreamState.changeset()
       |> Repo.insert()
 
-      Pipeline.start_link(name: :ocs_pipeline, enable?: false)
+      expect(Broadway, :start_link, fn Pipeline, opts ->
+        assert opts[:name] == :ocs_pipeline
+        {Producer, producer_opts} = opts[:producer][:module]
+        %{resume_position: resume_position} = producer_opts[:state]
+        assert resume_position == {:after_sequence_number, "12345"}
+        :ignore
+      end)
 
-      assert_called(
-        Elixir.Broadway.start_link(
-          Pipeline,
-          :meck.is(fn opts ->
-            assert opts[:name] == :ocs_pipeline
-            {Producer, producer_opts} = opts[:producer][:module]
-            %{resume_position: resume_position} = producer_opts[:state]
-            assert resume_position == {:after_sequence_number, "12345"}
-          end)
-        )
-      )
+      Pipeline.start_link(name: :ocs_pipeline, enable?: false)
     end
 
     test "initializes producer to resume from current service date, if stored sequence is stale" do
@@ -88,21 +77,15 @@ defmodule Orbit.Ocs.Stream.PipelineTest do
       |> KinesisStreamState.changeset()
       |> Repo.insert()
 
+      expect(Broadway, :start_link, fn Pipeline, opts ->
+        assert opts[:name] == :ocs_pipeline
+        {Producer, producer_opts} = opts[:producer][:module]
+        %{resume_position: resume_position} = producer_opts[:state]
+        assert resume_position == {:at_timestamp, @test_service_date_midnight}
+        :ignore
+      end)
+
       Pipeline.start_link(name: :ocs_pipeline, enable?: false)
-
-      assert_called(
-        Elixir.Broadway.start_link(
-          Pipeline,
-          :meck.is(fn opts ->
-            assert opts[:name] == :ocs_pipeline
-            {Producer, producer_opts} = opts[:producer][:module]
-            %{resume_position: resume_position} = producer_opts[:state]
-            assert resume_position == {:at_timestamp, @test_service_date_midnight}
-
-            true
-          end)
-        )
-      )
     end
   end
 
@@ -128,18 +111,16 @@ defmodule Orbit.Ocs.Stream.PipelineTest do
 
   describe "handle_message" do
     test "sends records to message handler" do
-      Pipeline.handle_message(:fake, @test_kinesis_event, :fake)
+      expect(MessageHandler, :handle_messages, fn records, _datetime ->
+        assert records == [
+                 %{raw_message: "raw_content_1", event_time: @test_datetime_utc},
+                 %{raw_message: "raw_content_2", event_time: @test_datetime_utc}
+               ]
 
-      assert_called(
-        MessageHandler.handle_messages(
-          [
-            %{raw_message: "raw_content_1", event_time: @test_datetime_utc},
-            %{raw_message: "raw_content_2", event_time: @test_datetime_utc}
-          ],
-          # ignore datetime param
-          :_
-        )
-      )
+        :ok
+      end)
+
+      Pipeline.handle_message(:fake, @test_kinesis_event, :fake)
     end
 
     test "notifies producer of updated kinesis resume position" do
