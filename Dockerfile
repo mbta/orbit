@@ -56,7 +56,7 @@ RUN mix release --path /app-release
 
 ### Production Stage
 # Run in minimal Alpine container
-FROM alpine:3.25.0 AS runtime
+FROM alpine:3.25.1 AS runtime
 
 # Expose HTTP, EPMD, and Erlang RPC
 EXPOSE 4001 4369 57195
