@@ -277,6 +277,57 @@ defmodule Realtime.VehicleEventDetectorTest do
                })
     end
 
+    test "records departure from orange line pullout if the train appears at the next station" do
+      assert [
+               %StationEvent{
+                 station_id: "place-ogmnl",
+                 direction: 0,
+                 arrival_departure: :departure
+               },
+               %StationEvent{
+                 station_id: "place-mlmnl",
+                 direction: 0,
+                 arrival_departure: :arrival
+               }
+             ] ==
+               VehicleEventDetector.station_events_for_one_train({
+                 nil,
+                 build(:vehicle_position, %{
+                   route_id: :Orange,
+                   station_id: "place-mlmnl",
+                   direction: 0,
+                   current_status: :STOPPED_AT,
+                   timestamp: 170
+                 })
+               })
+    end
+
+    test "uses the train's line to find the next station after a shared station" do
+      assert [
+               %StationEvent{
+                 station_id: "place-state",
+                 direction: 0,
+                 arrival_departure: :departure
+               }
+             ] ==
+               VehicleEventDetector.station_events_for_one_train({
+                 build(:vehicle_position, %{
+                   route_id: :Blue,
+                   station_id: "place-state",
+                   direction: 0,
+                   current_status: :STOPPED_AT,
+                   timestamp: 100
+                 }),
+                 build(:vehicle_position, %{
+                   route_id: :Blue,
+                   station_id: "place-gover",
+                   direction: 0,
+                   current_status: :IN_TRANSIT_TO,
+                   timestamp: 170
+                 })
+               })
+    end
+
     test "no event for recently appeared train that hasn't just left a terminal" do
       assert [] ==
                VehicleEventDetector.station_events_for_one_train({

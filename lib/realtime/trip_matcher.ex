@@ -143,15 +143,15 @@ defmodule Realtime.TripMatcher do
 
     near_terminal? =
       case route_id do
-        :red -> pos.station_id in ["place-alfcl", "place-asmnl", "place-brntn"]
-        :orange -> pos.station_id in ["place-ogmnl", "place-forhl"]
-        :blue -> pos.station_id in ["place-wondl", "place-bomnl"]
+        :Red -> pos.station_id in ["place-alfcl", "place-asmnl", "place-brntn"]
+        :Orange -> pos.station_id in ["place-ogmnl", "place-forhl"]
+        :Blue -> pos.station_id in ["place-wondl", "place-bomnl"]
         _ -> false
       end
 
     approaching_first_stop? =
       case route_id do
-        :red ->
+        :Red ->
           case {pos.station_id, pos.direction} do
             {"place-davis", 0} -> true
             {"place-smmnl", 1} -> true
@@ -159,14 +159,14 @@ defmodule Realtime.TripMatcher do
             _ -> false
           end
 
-        :orange ->
+        :Orange ->
           case {pos.station_id, pos.direction} do
             {"place-mlmnl", 0} -> true
             {"place-grnst", 1} -> true
             _ -> false
           end
 
-        :blue ->
+        :Blue ->
           case {pos.station_id, pos.direction} do
             {"place-rbmnl", 0} -> true
             {"place-gover", 1} -> true
@@ -313,7 +313,7 @@ defmodule Realtime.TripMatcher do
            Trip.get_origin_station(trip) |> Stations.ocs_to_gtfs(),
          dest_station when not is_nil(dest_station) <-
            Trip.get_destination_station(trip) |> Stations.ocs_to_gtfs() do
-      Realtime.Data.Stations.direction_from_stations(origin_station, dest_station)
+      Realtime.Data.Stations.direction_from_stations(trip.rail_line, origin_station, dest_station)
     else
       _ ->
         :ambiguous
@@ -355,7 +355,13 @@ defmodule Realtime.TripMatcher do
   defp match_departure?(ocs_trip, vehicle_event) do
     origin_station = Trip.get_origin_station(ocs_trip) |> Stations.ocs_to_gtfs()
     dest_station = Trip.get_destination_station(ocs_trip) |> Stations.ocs_to_gtfs()
-    trip_direction = Realtime.Data.Stations.direction_from_stations(origin_station, dest_station)
+
+    trip_direction =
+      Realtime.Data.Stations.direction_from_stations(
+        ocs_trip.rail_line,
+        origin_station,
+        dest_station
+      )
 
     matches_direction? =
       trip_direction == :ambiguous or trip_direction == vehicle_event.direction_id
