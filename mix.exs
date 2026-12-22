@@ -89,7 +89,7 @@ defmodule Orbit.MixProject do
       {:req, "== 0.7.5"},
       {:sentry, "== 14.2.0"},
       {:ssl_verify_fun, "== 1.1.9"},
-      {:sobelow, "== 0.19.0", only: [:dev, :test], runtime: false},
+      {:sobelow, "== 0.20.0", only: [:dev, :test], runtime: false},
       {:telemetry_metrics, "== 1.2.0"},
       {:telemetry_poller, "1.3.0"},
       {:tz, "== 0.28.4"},
