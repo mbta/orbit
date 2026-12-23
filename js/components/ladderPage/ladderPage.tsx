@@ -156,49 +156,49 @@ export const LadderPage = ({
   }, [isOverflowing, hasMultipleBranches, defaultBranch]);
 
   // Center the selected branch's ladder whenever the selection changes
-  // useEffect(() => {
-  //   // Swiping or the picker appearing already centered this branch;
-  //   // re-centering would jump vertically
-  //   const alreadyCentered =
-  //     centeredSelectionRef.current === branchPickerSelection;
-  //   const sideBarToggled = prevSideBarOpenRef.current !== sideBarOpen;
-  //   /* eslint-disable better-mutation/no-mutation */
-  //   centeredSelectionRef.current = null;
-  //   prevSideBarOpenRef.current = sideBarOpen;
-  //   /* eslint-enable better-mutation/no-mutation */
-  //   if (alreadyCentered && !resetVerticalScrollRef.current && !sideBarToggled) {
-  //     return;
-  //   }
-  //   console.log("RECENTER");
-  //   const container = laddersRef.current;
-  //   if (!container || !hasMultipleBranches) return;
-  //   const branch = container.querySelector<HTMLElement>(
-  //     `[data-branch="${branchPickerSelection}"]`,
-  //   );
-  //   if (!branch) return;
+  useEffect(() => {
+    // Swiping or the picker appearing already centered this branch;
+    // re-centering would jump vertically
+    const alreadyCentered =
+      centeredSelectionRef.current === branchPickerSelection;
+    const sideBarToggled = prevSideBarOpenRef.current !== sideBarOpen;
+    /* eslint-disable better-mutation/no-mutation */
+    centeredSelectionRef.current = null;
+    prevSideBarOpenRef.current = sideBarOpen;
+    /* eslint-enable better-mutation/no-mutation */
+    if (alreadyCentered && !resetVerticalScrollRef.current && !sideBarToggled) {
+      return;
+    }
+    console.log("RECENTER");
+    const container = laddersRef.current;
+    if (!container || !hasMultipleBranches) return;
+    const branch = container.querySelector<HTMLElement>(
+      `[data-branch="${branchPickerSelection}"]`,
+    );
+    if (!branch) return;
 
-  //   if (resetVerticalScrollRef.current) {
-  //     branch.scrollIntoView({
-  //       behavior: "auto",
-  //       inline: "center",
-  //       block: "start",
-  //     });
-  //     // eslint-disable-next-line better-mutation/no-mutation
-  //     container.scrollTop = 0;
-  //     // eslint-disable-next-line better-mutation/no-mutation
-  //     resetVerticalScrollRef.current = false;
-  //   } else {
-  //     // scrollIntoView could also scroll vertically, so only scroll horizontally
-  //     // eslint-disable-next-line better-mutation/no-mutation
-  //     container.scrollLeft =
-  //       branch.offsetLeft - (container.clientWidth - branch.offsetWidth) / 2;
-  //   }
-  // }, [
-  //   branchPickerSelection,
-  //   branchPickerClick,
-  //   sideBarOpen,
-  //   hasMultipleBranches,
-  // ]);
+    if (resetVerticalScrollRef.current) {
+      branch.scrollIntoView({
+        behavior: "auto",
+        inline: "center",
+        block: "start",
+      });
+      // eslint-disable-next-line better-mutation/no-mutation
+      container.scrollTop = 0;
+      // eslint-disable-next-line better-mutation/no-mutation
+      resetVerticalScrollRef.current = false;
+    } else {
+      // scrollIntoView could also scroll vertically, so only scroll horizontally
+      // eslint-disable-next-line better-mutation/no-mutation
+      container.scrollLeft =
+        branch.offsetLeft - (container.clientWidth - branch.offsetWidth) / 2;
+    }
+  }, [
+    branchPickerSelection,
+    branchPickerClick,
+    sideBarOpen,
+    hasMultipleBranches,
+  ]);
 
   useEffect(() => {
     const container = laddersRef.current;
