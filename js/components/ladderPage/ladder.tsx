@@ -344,10 +344,12 @@ export const Ladders = ({
       data-testid="ladders-scroll-container"
       className={className([
         "relative flex z-0 w-full h-full overflow-x-auto",
-        sideBarSelection !== null ?
-          "justify-start pl-80 scroll-pl-80 min-[2000px]:justify-center min-[2000px]:pl-0 min-[2000px]:scroll-pl-0"
-        : routeId === "Red" ? "justify-start min-[1485px]:justify-center"
-        : "justify-start min-[384px]:justify-center",
+        "justify-center",
+        sideBarSelection !== null ? "pl-80" : null,
+        // sideBarSelection !== null ?
+        //   "pl-80 scroll-pl-80 min-[2000px]:justify-center min-[2000px]:pl-0 min-[2000px]:scroll-pl-0"
+        // : routeId === "Red" ? "min-[1485px]:justify-center"
+        // : "min-[384px]:justify-center",
       ])}
     >
       {Array.from(vehiclesByBranch.entries()).map(
