@@ -344,12 +344,7 @@ export const Ladders = ({
       data-testid="ladders-scroll-container"
       className={className([
         "relative flex z-0 w-full h-full overflow-x-auto",
-        "justify-center",
-        sideBarSelection !== null ? "pl-80" : null,
-        // sideBarSelection !== null ?
-        //   "pl-80 scroll-pl-80 min-[2000px]:justify-center min-[2000px]:pl-0 min-[2000px]:scroll-pl-0"
-        // : routeId === "Red" ? "min-[1485px]:justify-center"
-        // : "min-[384px]:justify-center",
+        ...ladderScrollContainerClasses(routeId, sideBarSelection !== null),
       ])}
     >
       {Array.from(vehiclesByBranch.entries()).map(
@@ -406,4 +401,20 @@ export const Ladders = ({
       )}
     </div>
   );
+};
+
+const ladderScrollContainerClasses = (
+  routeId: string,
+  sideBarOpen: boolean,
+) => {
+  if (routeId === "Red") {
+    return [
+      "justify-start",
+      sideBarOpen ?
+        "pl-80 min-[2000px]:justify-center min-[2000px]:pl-0"
+      : "min-[1485px]:justify-center",
+    ];
+  } else {
+    return ["justify-center", sideBarOpen ? "pl-80" : null];
+  }
 };
