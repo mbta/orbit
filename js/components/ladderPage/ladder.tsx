@@ -417,7 +417,7 @@ const ladderScrollContainerClasses = (
   } else {
     return [
       "justify-center",
-      sideBarOpen ? "md:pl-80 min-[1100px]:pl-0" : null,
+      sideBarOpen ? "min-[768px]:pl-80 min-[1100px]:pl-0" : null,
     ];
   }
 };
