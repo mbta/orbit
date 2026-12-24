@@ -87,7 +87,7 @@ defmodule Orbit.MixProject do
       {:phoenix_live_view, "== 1.2.18"},
       {:postgrex, "== 0.23.1"},
       {:req, "== 0.7.5"},
-      {:sentry, "== 14.2.0"},
+      {:sentry, "== 14.3.0"},
       {:ssl_verify_fun, "== 1.1.9"},
       {:sobelow, "== 0.19.0", only: [:dev, :test], runtime: false},
       {:telemetry_metrics, "== 1.2.0"},
