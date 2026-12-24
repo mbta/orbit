@@ -7,9 +7,16 @@ defmodule Realtime.VehicleEventDetector do
 
   def terminals do
     [
-      {"place-alfcl", 0},
-      {"place-asmnl", 1},
-      {"place-brntn", 1}
+      # Red Line terminals
+      {:red, "place-alfcl", 0},
+      {:red, "place-asmnl", 1},
+      {:red, "place-brntn", 1},
+      # Orange Line terminals
+      {:orange, "place-ogmnl", 0},
+      {:orange, "place-forhl", 1},
+      # Blue Line terminals
+      {:blue, "place-wondl", 0},
+      {:blue, "place-bomnl", 1}
     ]
   end
 
@@ -122,9 +129,11 @@ defmodule Realtime.VehicleEventDetector do
     # In both of those cases, we don't want to record any events.
     # But sometimes trains won't appear until just after leaving their pullout location
     # In that case, we can record their recent departure from the pullout.
-    Enum.flat_map(terminals(), fn {pullout, departure_direction} ->
-      if departure_direction != nil && new_vp.direction == departure_direction &&
-           new_vp.station_id in Stations.next_stations(pullout, departure_direction) do
+    rail_line = RailLine.from_route_id(new_vp.route_id)
+
+    Enum.flat_map(terminals(), fn {terminal_rail_line, pullout, departure_direction} ->
+      if terminal_rail_line == rail_line && new_vp.direction == departure_direction &&
+           new_vp.station_id in Stations.next_stations(rail_line, pullout, departure_direction) do
         case new_vp.current_status do
           :STOPPED_AT ->
             # The train wasn't registered until it made it to the next station.
@@ -152,6 +161,7 @@ defmodule Realtime.VehicleEventDetector do
       when old_direction == new_direction do
     # Train is still travelling in the same direction
     direction = new_vp.direction
+    rail_line = RailLine.from_route_id(new_vp.route_id)
 
     cond do
       new_vp.station_id == old_vp.station_id ->
@@ -177,7 +187,7 @@ defmodule Realtime.VehicleEventDetector do
             []
         end
 
-      new_vp.station_id in Stations.next_stations(old_vp.station_id, direction) ->
+      new_vp.station_id in Stations.next_stations(rail_line, old_vp.station_id, direction) ->
         case {old_vp.current_status, new_vp.current_status} do
           {:STOPPED_AT, :STOPPED_AT} ->
             # Jumped from one station to the next in one step
@@ -220,6 +230,8 @@ defmodule Realtime.VehicleEventDetector do
       })
       when old_direction != new_direction do
     # Train turned around
+    rail_line = RailLine.from_route_id(new_vp.route_id)
+
     cond do
       new_vp.station_id == old_vp.station_id ->
         case {old_vp.current_status, new_vp.current_status} do
@@ -247,7 +259,7 @@ defmodule Realtime.VehicleEventDetector do
             ]
         end
 
-      new_vp.station_id in Stations.next_stations(old_vp.station_id, old_vp.direction) ->
+      new_vp.station_id in Stations.next_stations(rail_line, old_vp.station_id, old_vp.direction) ->
         # Went forward before turning around
         case {old_vp.current_status, new_vp.current_status} do
           {:STOPPED_AT, :STOPPED_AT} ->
@@ -283,7 +295,7 @@ defmodule Realtime.VehicleEventDetector do
             ]
         end
 
-      new_vp.station_id in Stations.next_stations(old_vp.station_id, new_vp.direction) ->
+      new_vp.station_id in Stations.next_stations(rail_line, old_vp.station_id, new_vp.direction) ->
         # Turned around, then moved.
         case {old_vp.current_status, new_vp.current_status} do
           {:STOPPED_AT, :STOPPED_AT} ->

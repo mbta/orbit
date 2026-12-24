@@ -689,7 +689,10 @@ defmodule Realtime.TripMatcherTest do
 
     test "large_delta_between_scheduled_actual_departures reports mid-trip vehicles with departure delta at least 45 minutes" do
       assert %{
-               large_delta_between_scheduled_actual_departures: ["VEHICLE_OVER_45"]
+               large_delta_between_scheduled_actual_departures: [
+                 "OL_VEHICLE_OVER_45",
+                 "RL_VEHICLE_OVER_45"
+               ]
              } =
                TripMatcher.statistics([
                  # just departed Alewife -- filtered out
@@ -704,12 +707,31 @@ defmodule Realtime.TripMatcherTest do
                      next: [],
                      past: []
                    },
-                   position: %VehiclePosition{
-                     vehicle_id: "VEHICLE_APPROACHING_DAVIS",
-                     current_status: :IN_TRANSIT_TO,
-                     station_id: "place-davis",
-                     direction: 0
-                   }
+                   position:
+                     build(:vehicle_position,
+                       vehicle_id: "VEHICLE_APPROACHING_DAVIS",
+                       station_id: "place-davis"
+                     )
+                 ),
+                 # just departed Oak Grove -- filtered out
+                 build(:vehicle,
+                   ocs_trips: %{
+                     current:
+                       build(:ocs_trip,
+                         rail_line: :orange,
+                         departed: true,
+                         actual_departure: ~U[2026-08-21 12:46:00Z],
+                         scheduled_departure: ~U[2026-08-21 12:00:00Z]
+                       ),
+                     next: [],
+                     past: []
+                   },
+                   position:
+                     build(:vehicle_position,
+                       route_id: :Orange,
+                       vehicle_id: "VEHICLE_APPROACHING_MALDEN",
+                       station_id: "place-mlmnl"
+                     )
                  ),
                  # just departed Ashmont -- filtered out
                  build(:vehicle,
@@ -723,12 +745,13 @@ defmodule Realtime.TripMatcherTest do
                      next: [],
                      past: []
                    },
-                   position: %VehiclePosition{
-                     vehicle_id: "VEHICLE_APPROACHING_SHAWMUT",
-                     current_status: :IN_TRANSIT_TO,
-                     station_id: "place-smmnl",
-                     direction: 1
-                   }
+                   position:
+                     build(:vehicle_position,
+                       vehicle_id: "VEHICLE_APPROACHING_SHAWMUT",
+                       station_id: "place-smmnl",
+                       current_status: :IN_TRANSIT_TO,
+                       direction: 1
+                     )
                  ),
                  # just departed Braintree -- filtered out
                  build(:vehicle,
@@ -742,12 +765,13 @@ defmodule Realtime.TripMatcherTest do
                      next: [],
                      past: []
                    },
-                   position: %VehiclePosition{
-                     vehicle_id: "VEHICLE_APPROACHING_QUINCY_ADAMS",
-                     current_status: :IN_TRANSIT_TO,
-                     station_id: "place-qamnl",
-                     direction: 1
-                   }
+                   position:
+                     build(:vehicle_position,
+                       vehicle_id: "VEHICLE_APPROACHING_QUINCY_ADAMS",
+                       station_id: "place-qamnl",
+                       current_status: :IN_TRANSIT_TO,
+                       direction: 1
+                     )
                  ),
                  # near Braintree -- filtered out
                  build(:vehicle,
@@ -761,12 +785,11 @@ defmodule Realtime.TripMatcherTest do
                      next: [],
                      past: []
                    },
-                   position: %VehiclePosition{
-                     vehicle_id: "VEHICLE_APPROACHING_QUINCY_ADAMS",
-                     current_status: :IN_TRANSIT_TO,
-                     station_id: "place-brntn",
-                     direction: 1
-                   }
+                   position:
+                     build(:vehicle_position,
+                       vehicle_id: "VEHICLE_APPROACHING_BRAINTREE",
+                       station_id: "place-brntn"
+                     )
                  ),
                  # no station_id -- filtered out
                  build(:vehicle,
@@ -780,8 +803,13 @@ defmodule Realtime.TripMatcherTest do
                      next: [],
                      past: []
                    },
-                   position: %VehiclePosition{vehicle_id: "VEHICLE_OVER_45_NO_STATION"}
+                   position:
+                     build(:vehicle_position,
+                       vehicle_id: "VEHICLE_OVER_45_NO_STATION",
+                       station_id: nil
+                     )
                  ),
+                 # Red Line: over 45 minutes since scheduled departure -- included
                  build(:vehicle,
                    ocs_trips: %{
                      current:
@@ -793,11 +821,33 @@ defmodule Realtime.TripMatcherTest do
                      next: [],
                      past: []
                    },
-                   position: %VehiclePosition{
-                     vehicle_id: "VEHICLE_OVER_45",
-                     station_id: "place-jfk"
-                   }
+                   position:
+                     build(:vehicle_position,
+                       vehicle_id: "RL_VEHICLE_OVER_45",
+                       station_id: "place-jfk"
+                     )
                  ),
+                 # Orange Line: over 45 minutes since scheduled departure -- included
+                 build(:vehicle,
+                   ocs_trips: %{
+                     current:
+                       build(:ocs_trip,
+                         rail_line: :orange,
+                         departed: true,
+                         actual_departure: ~U[2026-08-21 12:46:00Z],
+                         scheduled_departure: ~U[2026-08-21 12:00:00Z]
+                       ),
+                     next: [],
+                     past: []
+                   },
+                   position:
+                     build(:vehicle_position,
+                       route_id: :Orange,
+                       vehicle_id: "OL_VEHICLE_OVER_45",
+                       station_id: "place-jfk"
+                     )
+                 ),
+                 # vehicle that departed < 45 minutes since scheduled departure -- filtered out
                  build(:vehicle,
                    ocs_trips: %{
                      current:
@@ -809,7 +859,10 @@ defmodule Realtime.TripMatcherTest do
                      next: [],
                      past: []
                    },
-                   position: %VehiclePosition{vehicle_id: "VEHICLE_UNDER_45"}
+                   position:
+                     build(:vehicle_position,
+                       vehicle_id: "VEHICLE_UNDER_45"
+                     )
                  )
                ])
     end

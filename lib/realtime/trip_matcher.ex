@@ -139,14 +139,42 @@ defmodule Realtime.TripMatcher do
 
   @spec mid_trip?(Vehicle.t()) :: boolean()
   def mid_trip?(%Vehicle{position: pos}) do
-    near_terminal? = pos.station_id in ["place-alfcl", "place-asmnl", "place-brntn"]
+    route_id = pos.route_id
+
+    near_terminal? =
+      case route_id do
+        :Red -> pos.station_id in ["place-alfcl", "place-asmnl", "place-brntn"]
+        :Orange -> pos.station_id in ["place-ogmnl", "place-forhl"]
+        :Blue -> pos.station_id in ["place-wondl", "place-bomnl"]
+        _ -> false
+      end
 
     approaching_first_stop? =
-      case {pos.station_id, pos.direction} do
-        {"place-davis", 0} -> true
-        {"place-smmnl", 1} -> true
-        {"place-qamnl", 1} -> true
-        _ -> false
+      case route_id do
+        :Red ->
+          case {pos.station_id, pos.direction} do
+            {"place-davis", 0} -> true
+            {"place-smmnl", 1} -> true
+            {"place-qamnl", 1} -> true
+            _ -> false
+          end
+
+        :Orange ->
+          case {pos.station_id, pos.direction} do
+            {"place-mlmnl", 0} -> true
+            {"place-grnst", 1} -> true
+            _ -> false
+          end
+
+        :Blue ->
+          case {pos.station_id, pos.direction} do
+            {"place-rbmnl", 0} -> true
+            {"place-gover", 1} -> true
+            _ -> false
+          end
+
+        _ ->
+          false
       end
 
     # checking that the vehicle is likely mid-trip down the line
@@ -285,7 +313,7 @@ defmodule Realtime.TripMatcher do
            Trip.get_origin_station(trip) |> Stations.ocs_to_gtfs(),
          dest_station when not is_nil(dest_station) <-
            Trip.get_destination_station(trip) |> Stations.ocs_to_gtfs() do
-      Realtime.Data.Stations.direction_from_stations(origin_station, dest_station)
+      Realtime.Data.Stations.direction_from_stations(trip.rail_line, origin_station, dest_station)
     else
       _ ->
         :ambiguous
@@ -327,7 +355,13 @@ defmodule Realtime.TripMatcher do
   defp match_departure?(ocs_trip, vehicle_event) do
     origin_station = Trip.get_origin_station(ocs_trip) |> Stations.ocs_to_gtfs()
     dest_station = Trip.get_destination_station(ocs_trip) |> Stations.ocs_to_gtfs()
-    trip_direction = Realtime.Data.Stations.direction_from_stations(origin_station, dest_station)
+
+    trip_direction =
+      Realtime.Data.Stations.direction_from_stations(
+        ocs_trip.rail_line,
+        origin_station,
+        dest_station
+      )
 
     matches_direction? =
       trip_direction == :ambiguous or trip_direction == vehicle_event.direction_id
