@@ -328,12 +328,14 @@ defmodule Realtime.TripMatcher do
 
   @spec at_station?(Vehicle.t(), String.t()) :: boolean()
   defp at_station?(vehicle, station) do
-    # NB pm: Ashmont exception
-    #   Vehicles turning around south of Ashmont are IN_TRANSIT_TO Ashmont, but for the purposes of
-    #   determining whether we should show an Actual Departure, they are stopped there.
+    # NB: Ashmont/Wonderland exception
+    #   Vehicles turning around south of Ashmont are IN_TRANSIT_TO Ashmont,
+    #   Vehicles turning around east of Wonderland are IN_TRANSIT_TO Wonderland,
+    #   but for the purposes of determining whether we should show an Actual Departure, they are stopped there.
     stopped =
       vehicle.position.current_status == :STOPPED_AT or
-        (vehicle.position.station_id == "place-asmnl" and vehicle.position.direction == 1)
+        ((vehicle.position.station_id == "place-asmnl" and vehicle.position.direction == 1) or
+           (vehicle.position.station_id == "place-wondl" and vehicle.position.direction == 0))
 
     # Check if stopped at the OCS origin_station
     stopped and vehicle.position.station_id == station

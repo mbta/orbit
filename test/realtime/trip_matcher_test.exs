@@ -1112,12 +1112,20 @@ defmodule Realtime.TripMatcherTest do
                TripMatcher.populate_actual_departures([vehicle], events)
     end
 
-    test "does not get actual departure when south of Ashmont in the turnaround" do
-      ocs_trip = build(:ocs_trip, train_uid: "5484208E")
+    test "does not get actual departure when south of Ashmont/east of Wonderland in the turnaround" do
+      ashmont_ocs_trip = build(:ocs_trip, train_uid: "5484208E")
 
-      vehicle =
+      wonderland_ocs_trip =
+        build(:ocs_trip,
+          rail_line: :blue,
+          origin_station: "WONDERLAND",
+          destination_station: "BOWDOIN",
+          train_uid: "548D54C8"
+        )
+
+      ashmont_vehicle =
         build(:vehicle,
-          ocs_trips: %{current: ocs_trip, past: []},
+          ocs_trips: %{current: ashmont_ocs_trip, past: []},
           position:
             build(
               :vehicle_position,
@@ -1127,12 +1135,39 @@ defmodule Realtime.TripMatcherTest do
             )
         )
 
+      wonderland_vehicle =
+        build(:vehicle,
+          ocs_trips: %{current: wonderland_ocs_trip, past: []},
+          position:
+            build(:vehicle_position,
+              vehicle_id: "B-548D54C8",
+              route_id: :Blue,
+              station_id: "place-wondl",
+              direction: 0,
+              current_status: :IN_TRANSIT_TO
+            )
+        )
+
       events = %{
-        {"5484208E", "place-asmnl"} => build(:vehicle_event, timestamp: ~U[2025-07-08 16:05:24Z])
+        {"5484208E", "place-asmnl"} => build(:vehicle_event, timestamp: ~U[2025-07-08 16:05:24Z]),
+        {"548D54C8", "place-wondl"} =>
+          build(:vehicle_event,
+            rail_line: :blue,
+            vehicle_id: wonderland_ocs_trip.train_uid,
+            station_id: "place-wondl",
+            direction_id: 0,
+            timestamp: ~U[2025-07-08 15:55:00Z]
+          )
       }
 
-      assert [%{ocs_trips: %{current: %{departed: nil, actual_departure: nil}}}] =
-               TripMatcher.populate_actual_departures([vehicle], events)
+      assert [
+               %{ocs_trips: %{current: %{departed: nil, actual_departure: nil}}},
+               %{ocs_trips: %{current: %{departed: nil, actual_departure: nil}}}
+             ] =
+               TripMatcher.populate_actual_departures(
+                 [ashmont_vehicle, wonderland_vehicle],
+                 events
+               )
     end
   end
 end
