@@ -37,10 +37,6 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
         ocs_station_name: "ALEWIFE",
         spacingRatio: 3.5,
         location: { latitude: 42.39583, longitude: -71.141287 },
-        forcedDirections: new Map([
-          ["Alewife-01", 1],
-          ["Alewife-02", 0],
-        ]),
         externalUrl:
           OCS_HOST ?
             `http://${OCS_HOST}/Train/sched_trip.php?transitline=RED%20LINE&station=ALEWIFE`
@@ -271,10 +267,6 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
         ocs_station_name: "BRAINTREE",
         spacingRatio: 2.0,
         location: { latitude: 42.207854, longitude: -71.001138 },
-        forcedDirections: new Map([
-          ["Braintree-01", 1],
-          ["Braintree-02", 0],
-        ]),
         externalUrl:
           OCS_HOST ?
             `http://${OCS_HOST}/Train/sched_trip.php?transitline=RED%20LINE&station=BRAINTREE`
@@ -309,10 +301,6 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
         spacingRatio: 3.33,
         location: { latitude: 42.437735, longitude: -71.070875 },
         stop_ids: ["70036", "Oak Grove-01", "Oak Grove-02"],
-        forcedDirections: new Map([
-          ["Oak Grove-01", 1],
-          ["Oak Grove-02", 0],
-        ]),
         externalUrl:
           OCS_HOST ?
             `http://${OCS_HOST}/Train/sched_trip.php?transitline=ORANGE%20LINE&station=OAK%20GROVE`
@@ -469,10 +457,6 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
         spacingRatio: 2.67,
         location: { latitude: 42.300926, longitude: -71.114129 },
         stop_ids: ["70001", "Forest Hills-01", "Forest Hills-02"],
-        forcedDirections: new Map([
-          ["Forest Hills-01", 1],
-          ["Forest Hills-02", 0],
-        ]),
         externalUrl:
           OCS_HOST ?
             `http://${OCS_HOST}/Train/sched_trip.php?transitline=ORANGE%20LINE&station=FOREST%20HILLS`
@@ -617,12 +601,21 @@ export const LadderRungs: Record<KnownRouteId, LadderConfig[]> = {
   ],
 };
 
-export const DirectionalStopIds = new Map([
-  ["Alewife-01", 1],
-  ["Alewife-02", 0],
-  ["Braintree-01", 1],
-  ["Braintree-02", 0],
-]);
+export const DirectionalStopIds: Record<KnownRouteId, Map<string, number>> = {
+  Red: new Map([
+    ["Alewife-01", 1],
+    ["Alewife-02", 0],
+    ["Braintree-01", 1],
+    ["Braintree-02", 0],
+  ]),
+  Orange: new Map([
+    ["Forest Hills-01", 1],
+    ["Forest Hills-02", 0],
+    ["Oak Grove-01", 1],
+    ["Oak Grove-02", 0],
+  ]),
+  Blue: new Map(),
+};
 
 export const stationSidebarNames = new Map([
   ["JFK/ UMASS ASH", "JFK"],
