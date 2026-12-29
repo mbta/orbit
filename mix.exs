@@ -64,7 +64,7 @@ defmodule Orbit.MixProject do
       {:finch, "== 0.25.0"},
       {:floki, "== 0.38.5", only: :test},
       {:guardian, "== 2.5.0"},
-      {:guardian_phoenix, "2.0.1"},
+      {:guardian_phoenix, "== 2.0.2"},
       {:heroicons,
        github: "tailwindlabs/heroicons",
        tag: "v2.2.0",
@@ -95,7 +95,7 @@ defmodule Orbit.MixProject do
       {:tz, "== 0.28.4"},
       {:ueberauth, "== 0.12.0"},
       {:ueberauth_fake_oidcc,
-       github: "skyqrose/ueberauth_fake_oidcc", tag: "v0.1.2", only: [:dev, :test]},
+       github: "skyqrose/ueberauth_fake_oidcc", tag: "v0.1.3", only: [:dev, :test]},
       {:ueberauth_oidcc, "== 0.5.0"}
     ]
   end
