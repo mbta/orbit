@@ -344,10 +344,7 @@ export const Ladders = ({
       data-testid="ladders-scroll-container"
       className={className([
         "relative flex z-0 w-full h-full overflow-x-auto",
-        sideBarSelection !== null ?
-          "justify-start pl-80 scroll-pl-80 min-[2000px]:justify-center min-[2000px]:pl-0 min-[2000px]:scroll-pl-0"
-        : routeId === "Red" ? "justify-start min-[1485px]:justify-center"
-        : "justify-start min-[384px]:justify-center",
+        ...ladderScrollContainerClasses(routeId, sideBarSelection !== null),
       ])}
     >
       {Array.from(vehiclesByBranch.entries()).map(
@@ -404,4 +401,35 @@ export const Ladders = ({
       )}
     </div>
   );
+};
+
+const ladderScrollContainerClasses = (
+  routeId: string,
+  sideBarOpen: boolean,
+) => {
+  if (routeId === "Red") {
+    // Red line layout has been customized to better accomodate scrolling
+    // of the multiple branches
+    return [
+      "justify-start",
+      sideBarOpen ?
+        "pl-80 min-[2000px]:justify-center min-[2000px]:pl-0"
+      : "min-[1485px]:justify-center",
+    ];
+  } else {
+    // For lines with a single branch, there are three modes of positioning
+    // based on screen size:
+    // - Large screens: Center the branch within the full screen width. Do not
+    //   add extra padding to account for the sidebar, so that when the sidebar
+    //   opens, the ladder does not move.
+    // - Medium screens: When the sidebar is open, add extra padding. The ladder
+    //   will center in the remaining portion of the screen.
+    // - Smalls creens: Center the ladder within the full width of the screen.
+    //   This means the sidebar will likely overlap the ladder, but at this screen
+    //   size that's intended, as we also apply a transparent overlay.
+    return [
+      "justify-center",
+      sideBarOpen ? "min-[768px]:pl-80 min-[1100px]:pl-0" : null,
+    ];
+  }
 };
